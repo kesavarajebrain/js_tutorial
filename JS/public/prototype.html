@@ -1,0 +1,3166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="./css/index.css" />
+    <title>Array | Js Zero to Hero</title>
+  </head>
+  <body>
+    <button id="scrollTopBtn" title="Go to top">⬆</button>
+    <a href="./index.html" rel="noopener noreferrer" class="mt-3">
+      <button class="btn btn-primary">← Back</button>
+    </a>
+    <div class="container-fluid">
+      <!-- Topic: JavaScript Prototype -->
+
+      <h3>JavaScript Prototype</h3>
+
+      <h5>1. What is a Prototype?</h5>
+      <p>
+        உங்கள் வீட்டில் மூன்று குழந்தைகள் இருக்கிறார்கள் என்று வைத்துக்கொள்வோம்.
+        ஒவ்வொருவருக்கும் தனித்தனியாக bicycle கொடுக்கிறீர்கள்.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Individual Properties</strong>
+            <ul class="mb-0">
+              <li>Name</li>
+              <li>Age</li>
+              <li>Personal interests</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Common Functionalities</strong>
+            <ul class="mb-0">
+              <li>How to ride a bicycle</li>
+              <li>How to use the brake</li>
+              <li>How to ring the bell</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        Common functionalities-ஐ ஒவ்வொருவருக்கும் தனித்தனியாக உருவாக்க
+        வேண்டியதில்லை. ஒரே இடத்தில் வைத்துக்கொண்டு அனைவரும் பயன்படுத்தலாம்.
+      </p>
+      <p>
+        JavaScript Prototype mechanism-ன் முக்கியமான நோக்கங்களில் ஒன்றும்
+        இதுதான்:
+        <strong
+          >Objects பொதுவான properties மற்றும் methods-ஐப் பகிர்ந்துகொள்ள
+          உதவுவது.</strong
+        >
+      </p>
+
+      <h5>2. Without Prototype – Code Duplication</h5>
+      <p>
+        மூன்று employees-க்கும் ஒரே <code>work()</code> method இருக்கிறது. ஆனால்
+        ஒவ்வொரு object-லும் தனித்தனியாக உருவாக்கியிருக்கிறோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const employee1 = {
+    name: "Raj",
+    work: function() {
+        console.log("Employee is working");
+    }
+};
+
+const employee2 = {
+    name: "Kumar",
+    work: function() {
+        console.log("Employee is working");
+    }
+};
+
+const employee3 = {
+    name: "Arun",
+    work: function() {
+        console.log("Employee is working");
+    }
+};</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Problem – Code Duplication** 100 employees இருந்தால், ஒரே
+        <code>work()</code> method-ஐ 100 objects-லும் மீண்டும் மீண்டும் உருவாக்க
+        வேண்டியிருக்கும். இதற்குப் பதிலாக common methods-ஐ ஒரே இடத்தில் வைத்து
+        எல்லா objects-ம் share செய்யலாம்.
+      </div>
+
+      <h5>3. With Prototype – Share Common Methods</h5>
+
+      <div class="code-block p-3">
+        <pre><code>// Common methods
+const employeeMethods = {
+
+    work: function(e) {
+        console.log(e.name, "Employee is working");
+    },
+
+    attendMeeting: function(e) {
+        console.log(e.name, "Attending meeting");
+    }
+
+};
+
+// Create objects using employeeMethods as prototype
+const employee1 = Object.create(employeeMethods);
+employee1.name = "Raj";
+
+const employee2 = Object.create(employeeMethods);
+employee2.name = "Kumar";
+
+// Access shared methods
+employee1.work(employee1);
+employee1.attendMeeting(employee1);
+employee2.attendMeeting(employee2);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj Employee is working
+Raj Attending meeting
+Kumar Attending meeting</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **What does Object.create() do?**
+
+        <code>Object.create(employeeMethods)</code> ஒரு புதிய object-ஐ
+        உருவாக்குகிறது. அதனுடைய prototype-ஆக
+        <code>employeeMethods</code> object-ஐ அமைக்கிறது. இதனால் புதிதாக
+        உருவாக்கப்பட்ட object அந்த common methods-ஐப் பயன்படுத்த முடியும்.
+      </div>
+
+      <h5>4. Where is the Prototype Method Stored?</h5>
+      <p>இப்போது கீழே உள்ள code-ஐப் பாருங்கள்:</p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(employee1.name);
+
+console.log(typeof employee1.work);
+
+console.log(Object.hasOwn(employee1, "name"));
+
+console.log(Object.hasOwn(employee1, "work"));</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj
+function
+true
+false</code></pre>
+      </div>
+
+      <h5>5. Understanding Object.hasOwn()</h5>
+      <p>
+        <code>Object.hasOwn()</code> ஒரு property அந்த object-க்குள்ளேயே
+        நேரடியாக இருக்கிறதா என்பதை மட்டும் check செய்கிறது. Prototype chain-ல்
+        இருக்கும் properties-ஐ இது own properties-ஆகக் கருதாது.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Where is it?</th>
+              <th>hasOwn() result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>name</code></td>
+              <td>employee1 object itself</td>
+              <td><span class="text-success">true</span></td>
+            </tr>
+            <tr>
+              <td><code>work</code></td>
+              <td>employeeMethods prototype</td>
+              <td><span class="text-danger">false</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        ஏன் <code>employee1.work</code> கிடைக்கிறது, ஆனால்
+        <code>Object.hasOwn(employee1, "work")</code>
+        <code>false</code> கொடுக்கிறது?
+      </p>
+
+      <p>
+        ஏனென்றால் <code>work()</code> method employee1 object-ல் நேரடியாக இல்லை.
+        அது அதன் prototype object ஆன <code>employeeMethods</code>-ல் இருக்கிறது.
+        JavaScript prototype chain வழியாக அதைத் தேடிக் கண்டுபிடிக்கிறது.
+      </p>
+
+      <h5>6. How Does JavaScript Find a Property?</h5>
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <strong>employee1</strong>
+          <div class="text-secondary">Own properties</div>
+          <div class="memory-cell p-2">
+            <strong>name: "Raj"</strong>
+            <div class="text-secondary">work? Not found</div>
+          </div>
+          <div class="mt-1">↓ Prototype lookup</div>
+          <div class="memory-cell p-2">
+            <strong>employeeMethods</strong>
+            <div>work() ✓</div>
+            <div>attendMeeting() ✓</div>
+          </div>
+          <div class="mt-1 text-success">Property found!</div>
+        </div>
+      </div>
+
+      **Step-by-step lookup:**
+      <ol>
+        <li>
+          JavaScript முதலில் <code>employee1</code> object-க்குள்ளேயே
+          <code>work</code> இருக்கிறதா என்று தேடுகிறது.
+        </li>
+        <li>அங்கே இல்லை என்றால் அதன் prototype object-ல் தேடுகிறது.</li>
+        <li>
+          அங்கே <code>work()</code> கிடைத்ததும் அந்த method-ஐப்
+          பயன்படுத்துகிறது.
+        </li>
+        <li>
+          அங்கும் கிடைக்கவில்லை என்றால் prototype chain-ல் அடுத்த object-ஐத்
+          தொடர்ந்து தேடும்.
+        </li>
+        <li>
+          முழு chain-லும் கிடைக்கவில்லை என்றால்
+          <code>undefined</code> கிடைக்கும்.
+        </li>
+      </ol>
+
+      <h5>7. Verify the Prototype Relationship</h5>
+      <div class="code-block p-2">
+        <pre><code>console.log(
+    Object.getPrototypeOf(employee1) === employeeMethods
+);
+
+// Output: true</code></pre>
+      </div>
+      <p>
+        இதன் மூலம் <code>employeeMethods</code> தான் <code>employee1</code>-ன்
+        direct prototype என்பதை உறுதி செய்யலாம்.
+      </p>
+
+      <h5>8. A Cleaner Way – Using this</h5>
+      <p>
+        மேலே உள்ள example-ல் <code>work(employee1)</code> என்று object-ஐ
+        argument-ஆக அனுப்புகிறோம். ஆனால் JavaScript method-ஐ call செய்யும்போது
+        <code>this</code> மூலம் அந்த object-ஐ access செய்யலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const employeeMethods = {
+
+    work: function() {
+        console.log(this.name, "Employee is working");
+    },
+
+    attendMeeting: function() {
+        console.log(this.name, "Attending meeting");
+    }
+
+};
+
+const employee1 = Object.create(employeeMethods);
+employee1.name = "Raj";
+
+const employee2 = Object.create(employeeMethods);
+employee2.name = "Kumar";
+
+employee1.work();
+employee1.attendMeeting();
+
+employee2.work();
+employee2.attendMeeting();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj Employee is working
+Raj Attending meeting
+Kumar Employee is working
+Kumar Attending meeting</code></pre>
+      </div>
+
+      <div class="note p-2">
+        **Remember:** <code>employee1.work()</code> என்று call செய்யும்போது,
+        <code>this</code> என்பது <code>employee1</code>-ஐக் குறிக்கும்.
+        <code>employee2.work()</code> என்று call செய்தால்
+        <code>this</code> என்பது <code>employee2</code>-ஐக் குறிக்கும்.
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Quick Revision**
+        <ul class="mb-0">
+          <li>
+            <strong>Prototype:</strong> Objects common properties and
+            methods-ஐப் பகிர்ந்துகொள்ள உதவும் mechanism.
+          </li>
+          <li>
+            <strong>Object.create():</strong> குறிப்பிட்ட object-ஐ புதிய
+            object-ன் prototype-ஆக அமைக்கும்.
+          </li>
+          <li>
+            <strong>Object.hasOwn():</strong> Own property இருக்கிறதா என்று
+            மட்டும் check செய்யும்.
+          </li>
+          <li>
+            <strong>Prototype Chain:</strong> Property கிடைக்கவில்லை என்றால்
+            JavaScript prototype-ல் தொடர்ந்து தேடும் lookup mechanism.
+          </li>
+          <li>
+            <strong>this:</strong> Method call செய்யும் object-ஐக் குறிக்கும்
+            (இந்த regular method example-ல்).
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: [[Prototype]] – Internal Prototype Link -->
+
+      <h3>[[Prototype]] – Internal Prototype Link</h3>
+
+      <p>
+        JavaScript-க்கு எப்படி <code>user1</code> object-ன் prototype
+        <code>commonMethods</code> என்று தெரிகிறது? இதற்கான பதில்தான்
+        <strong>[[Prototype]]</strong>.
+      </p>
+
+      <h5>1. What is [[Prototype]]?</h5>
+      <p>
+        ஒவ்வொரு JavaScript object-க்கும் அதன் prototype-ஐக் குறிக்கும் ஒரு
+        internal link இருக்கும். அந்த internal link-ன் பெயர்தான்
+        <strong><code>[[Prototype]]</code></strong
+        >.
+      </p>
+
+      <p>நம்முடைய example:</p>
+
+      <div class="code-block p-3">
+        <pre><code>const commonMethods = {
+    greet() {
+        console.log("Hello");
+    },
+
+    welcome() {
+        console.log("Welcome");
+    }
+};
+
+// commonMethods becomes user1's prototype
+const user1 = Object.create(commonMethods);
+
+user1.name = "Raj";</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        <strong>What happens here?</strong>
+        <code>Object.create(commonMethods)</code> ஒரு புதிய object-ஐ உருவாக்கி,
+        அதன் internal <code>[[Prototype]]</code> link-ஐ
+        <code>commonMethods</code>-உடன் connect செய்கிறது.
+      </div>
+
+      <h5>2. Conceptual Structure</h5>
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="memory-cell p-2">
+            <strong>user1</strong>
+            <div>name: "Raj"</div>
+            <small>Own property</small>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <div><strong>[[Prototype]]</strong></div>
+            <small>Internal link</small>
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>commonMethods</strong>
+            <div>greet()</div>
+            <div>welcome()</div>
+            <small>Prototype object</small>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        இந்த <code>[[Prototype]]</code> connection காரணமாக JavaScript,
+        <code>user1.greet()</code> அல்லது <code>user1.welcome()</code>
+        என்று அழைக்கும்போது methods-ஐக் கண்டுபிடிக்க முடிகிறது.
+      </p>
+
+      <h5>3. How to View This Connection?</h5>
+      <p>
+        <code>[[Prototype]]</code> என்பது internal link. அதை நேரடியாக access
+        செய்ய முடியாது. அதற்குப் பதிலாக
+        <code>Object.getPrototypeOf()</code> பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(Object.getPrototypeOf(user1));
+
+// Returns the commonMethods object
+{ greet: [Function: greet], welcome: [Function: welcome] }</code></pre>
+      </div>
+
+      <p>Prototype relationship-ஐ நேரடியாக verify செய்ய:</p>
+
+      <div class="code-block p-2">
+        <pre><code>console.log(Object.getPrototypeOf(user1) === commonMethods);
+
+// Output: true</code></pre>
+      </div>
+
+      <h5>4. Important Distinction</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>[[Prototype]]</code></td>
+              <td>Object-ன் prototype-ஐக் குறிக்கும் internal link.</td>
+            </tr>
+            <tr>
+              <td><code>Object.getPrototypeOf(obj)</code></td>
+              <td>அந்த object's prototype-ஐ return செய்யும் method.</td>
+            </tr>
+            <tr>
+              <td><code>Object.create(proto)</code></td>
+              <td>
+                கொடுக்கப்பட்ட object-ஐ புதிய object's prototype-ஆக அமைக்கும்.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important:** <code>[[Prototype]]</code> என்பது சாதாரண JavaScript
+        property அல்ல. இது internal mechanism. அதை
+        <code>user1.[[Prototype]]</code> என்று நேரடியாக access செய்ய முடியாது.
+        <code>Object.getPrototypeOf(user1)</code>
+        தான் பயன்படுத்த வேண்டிய standard approach.
+      </div>
+
+      <div class="highlight p-2">
+        **Quick Revision:** <code>Object.create(commonMethods)</code> மூலம்
+        <code>user1</code>-க்கு <code>commonMethods</code> prototype-ஆக
+        இணைக்கப்படுகிறது. அந்த connection-தான் <code>[[Prototype]]</code>.
+      </div>
+      <hr />
+      <!-- Topic: __proto__ – Prototype Accessor -->
+
+      <h3>JavaScript Prototype – Three Important Topics</h3>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>1. [[Prototype]]</strong>
+            <small class="d-block">Internal prototype link of an object.</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>2. __proto__</strong>
+            <small class="d-block"
+              >Legacy accessor used to view or set an object's prototype.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>3. .prototype</strong>
+            <small class="d-block"
+              >A property commonly found on constructor functions.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h3>2. __proto__ – Accessing an Object's Prototype</h3>
+
+      <h5>1. What is __proto__?</h5>
+      <p>
+        <code>Object.create(parent)</code> பயன்படுத்தும்போது, புதிய object-ன்
+        prototype ஆக <code>parent</code> அமைக்கப்படுகிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const parent = {
+    greet() {
+        console.log("Hello");
+    }
+};
+
+const child = Object.create(parent);
+
+child.name = "Raj";</code></pre>
+      </div>
+
+      <p>
+        இப்போது <code>child</code> மற்றும் <code>parent</code> இடையே உருவான
+        prototype connection-ஐ எப்படி பார்க்க முடியும்? அதற்குத்தான்
+        <code>__proto__</code> பயன்படுத்தப்படுகிறது.
+      </p>
+
+      <h5>2. Accessing __proto__</h5>
+      <div class="code-block p-3">
+        <pre><code>console.log(child.__proto__);</code></pre>
+      </div>
+
+      **Output – Conceptually:**
+      <div class="code-block p-2">
+        <pre><code>{
+    greet: function
+}</code></pre>
+      </div>
+      <p>
+        இங்கு <code>child.__proto__</code> என்பது <code>child</code>-ன்
+        prototype object ஆன <code>parent</code>-ஐக் காட்டுகிறது.
+      </p>
+
+      <h5>3. Verify the Prototype Connection</h5>
+      <div class="code-block p-3">
+        <pre><code>console.log(child.__proto__ === parent);
+
+// Output: true</code></pre>
+      </div>
+
+      <p>
+        இதன் மூலம் <code>child</code>-ன் prototype உண்மையிலேயே
+        <code>parent</code> என்பதை verify செய்யலாம்.
+      </p>
+
+      <h5>4. Alternative – Object.getPrototypeOf()</h5>
+      <p>இதே prototype-ஐ standard method மூலமாகவும் access செய்யலாம்.</p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(Object.getPrototypeOf(child));
+
+// Returns the parent object
+
+console.log(Object.getPrototypeOf(child) === parent);
+
+// Output: true</code></pre>
+      </div>
+
+      <h5>5. [[Prototype]] vs __proto__ vs Object.getPrototypeOf()</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>[[Prototype]]</code></td>
+              <td>Object-ன் actual internal prototype link.</td>
+            </tr>
+            <tr>
+              <td><code>__proto__</code></td>
+              <td>அந்த prototype-ஐ access செய்ய உதவும் legacy accessor.</td>
+            </tr>
+            <tr>
+              <td><code>Object.getPrototypeOf()</code></td>
+              <td>
+                Prototype-ஐ access செய்யப் பரிந்துரைக்கப்படும் standard method.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note p-2 mb-2">
+        **Important:** <code>__proto__</code> என்பது internal
+        <code>[[Prototype]]</code> link அல்ல. அது அந்த link-ஐ access செய்யும்
+        legacy accessor. இது இன்னும் பல JavaScript environments-ல் கிடைக்கிறது,
+        ஆனால் புதிய code-ல் <code>Object.getPrototypeOf()</code> பயன்படுத்துவது
+        சிறந்தது.
+      </div>
+
+      <div class="highlight p-2">
+        **Quick Revision**
+        <ul class="mb-0">
+          <li>
+            <strong><code>[[Prototype]]</code>:</strong> Internal prototype
+            connection.
+          </li>
+          <li>
+            <strong><code>__proto__</code>:</strong> Prototype-ஐ access செய்யும்
+            legacy accessor.
+          </li>
+          <li>
+            <strong><code>Object.getPrototypeOf(obj)</code>:</strong>
+            Prototype-ஐ access செய்யும் recommended approach.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: .prototype – Constructor Function Prototype Property -->
+
+      <h3>JavaScript Prototype – .prototype</h3>
+
+      <h5>1. What is .prototype?</h5>
+      <p>
+        JavaScript-ல் ஒரு constructor function பயன்படுத்தி multiple objects
+        உருவாக்கும்போது, அவற்றுக்குப் பொதுவான methods-ஐ ஒரே இடத்தில் வைத்துப்
+        பகிர்ந்துகொள்ளலாம். இதற்குத்தான் constructor function-ன்
+        <strong><code>.prototype</code></strong>
+        property பயன்படுகிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function Employee(name) {
+    this.name = name;
+}
+
+const emp1 = new Employee("Raj");
+const emp2 = new Employee("Kumar");
+
+console.log(emp1.name); // Raj
+console.log(emp2.name); // Kumar</code></pre>
+      </div>
+
+      <p>
+        இங்கே <code>Employee</code> ஒரு constructor function.
+        <code>new</code> keyword பயன்படுத்தி இரண்டு employee instances
+        உருவாக்கியிருக்கிறோம்.
+      </p>
+
+      <h5>2. Employee.prototype என்றால் என்ன?</h5>
+      <div class="code-block p-2">
+        <pre><code>console.log(Employee.prototype);</code></pre>
+      </div>
+
+      <p>
+        ஒரு normal constructor function-க்கு JavaScript தானாகவே
+        <code>prototype</code> என்ற property-ஐ வழங்குகிறது. அதன் value ஒரு
+        object. அந்த object-ல் common methods மற்றும் properties சேர்க்கலாம்.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **Important:** <code>Employee.prototype</code> என்பது constructor
+        function-ன் property. <code>new Employee()</code> மூலம் உருவாகும்
+        instance-ன் <code>[[Prototype]]</code> connection, இந்த
+        <code>Employee.prototype</code>
+        object-ஐச் சுட்டும்.
+      </div>
+
+      <h5>3. Practical Example – Employee Management</h5>
+      <p>
+        API-யிலிருந்து employee records கிடைக்கின்றன என்று வைத்துக்கொள்வோம்.
+        ஒவ்வொரு employee-க்கும் தனிப்பட்ட data இருக்கும். ஆனால்
+        <code>work()</code> மற்றும் <code>calculateSalary()</code> methods
+        அனைவருக்கும் பொதுவானவை.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>// Employee records from API
+const employeeData = [
+    { name: "Raj", email: "raj@gmail.com", workingDays: 29, shift: "A" },
+    { name: "Kumar", email: "kumar@gmail.com", workingDays: 12, shift: "A" },
+    { name: "Arun", email: "arun@gmail.com", workingDays: 25, shift: "C" },
+    { name: "Nisha", email: "nisha@gmail.com", workingDays: 30, shift: "B" }
+];
+
+// Constructor function
+function Employee(name, email, workingDays, shift) {
+    this.name = name;
+    this.email = email;
+    this.workingDays = workingDays;
+    this.shift = shift;
+}
+
+// Shared method
+Employee.prototype.work = function() {
+    console.log(`\n${this.name} is working in shift ${this.shift}`);
+};
+
+// Shared salary calculation method
+Employee.prototype.calculateSalary = function() {
+    const salary = this.workingDays * 350;
+    console.log(`Salary for ${this.name}: ₹${salary}`);
+};
+
+// Create employee instances dynamically
+const employees = employeeData.map(employee =>
+    new Employee(
+        employee.name,
+        employee.email,
+        employee.workingDays,
+        employee.shift
+    )
+);
+
+// Execute shared methods
+employees.forEach(employee => {
+    employee.work();
+    employee.calculateSalary();
+});</code></pre>
+      </div>
+
+      <h5>4. How Does the Prototype Connection Work?</h5>
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="memory-cell p-2">
+                <strong>emp1</strong>
+                <div>name: "Raj"</div>
+                <div>email: "raj@gmail.com"</div>
+                <small>Own properties</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="memory-cell p-2">
+                <strong>emp2</strong>
+                <div>name: "Kumar"</div>
+                <div>email: "kumar@gmail.com"</div>
+                <small>Own properties</small>
+              </div>
+            </div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <div><strong>[[Prototype]]</strong></div>
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Employee.prototype</strong>
+            <div>work()</div>
+            <div>calculateSalary()</div>
+            <small>Shared methods</small>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        இரண்டு instances-க்கும் தனித்தனியாக name, email போன்ற properties
+        இருக்கும். ஆனால் <code>work()</code> மற்றும்
+        <code>calculateSalary()</code> methods ஒரே
+        <code>Employee.prototype</code> object-ல் இருக்கும்.
+      </p>
+
+      <h5>5. Verify the Prototype Relationship</h5>
+      <div class="code-block p-2">
+        <pre><code>console.log(
+    Object.getPrototypeOf(emp1) === Employee.prototype
+);
+
+// Output: true
+
+console.log(
+    Object.hasOwn(emp1, "work")
+);
+
+// Output: false</code></pre>
+      </div>
+      <p>
+        <code>work()</code> method <code>emp1</code>-ல் நேரடியாக இல்லை. அது
+        <code>Employee.prototype</code>-ல் இருப்பதால் prototype lookup மூலம்
+        கிடைக்கிறது.
+      </p>
+
+      <h5>6. Final Mental Model – Remember This</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Code</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Normal object</td>
+              <td><code>Object.create(parent)</code></td>
+              <td>Direct-ஆக prototype connection உருவாக்குகிறது.</td>
+            </tr>
+            <tr>
+              <td>Constructor prototype</td>
+              <td><code>Employee.prototype.work = function() {}</code></td>
+              <td>Instances share செய்யும் methods-ஐ வரையறுக்கிறது.</td>
+            </tr>
+            <tr>
+              <td>Instance creation</td>
+              <td><code>new Employee("Raj")</code></td>
+              <td>
+                Instance உருவாக்கி, அதன் <code>[[Prototype]]</code>-ஐ
+                <code>Employee.prototype</code>-உடன் இணைக்கிறது.
+              </td>
+            </tr>
+            <tr>
+              <td>Internal connection read</td>
+              <td><code>Object.getPrototypeOf(emp)</code></td>
+              <td>Instance-ன் prototype-ஐக் காட்டுகிறது.</td>
+            </tr>
+            <tr>
+              <td>Legacy accessor</td>
+              <td><code>emp.__proto__</code></td>
+              <td>
+                Prototype-ஐ access செய்யும் பழைய வழி;
+                <code>Object.getPrototypeOf()</code> பரிந்துரைக்கப்படுகிறது.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Core Difference to Remember**
+        <ul class="mb-0">
+          <li>
+            <strong><code>.prototype</code>:</strong> Constructor function-ல்
+            common methods வைக்கும் object.
+          </li>
+          <li>
+            <strong><code>[[Prototype]]</code>:</strong> Instance-ன் internal
+            prototype connection.
+          </li>
+          <li>
+            <strong><code>new</code>:</strong> Instance உருவாக்கி,
+            constructor-ன் <code>.prototype</code> object-உடன் connection
+            ஏற்படுத்துகிறது.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: JavaScript Prototype Chain -->
+
+      <h3>JavaScript – Prototype Chain</h3>
+
+      <h5>1. What is a Prototype Chain?</h5>
+      <p>
+        <strong>Prototype chain</strong> means a chain of objects connected to
+        one another through their prototypes.
+      </p>
+      <p>
+        When JavaScript searches for a property through that chain, we call it
+        <strong>Prototype Lookup</strong>.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **Remember the difference:**
+        <ul class="mb-0">
+          <li>
+            <strong>Prototype Chain:</strong> The sequence of connected objects.
+          </li>
+          <li>
+            <strong>Prototype Lookup:</strong> The process of searching for a
+            property through that sequence.
+          </li>
+        </ul>
+      </div>
+
+      <h5>2. Imagine Three Levels</h5>
+      <p>Suppose we have three objects:</p>
+      <ul>
+        <li><code>livingThing</code> – Contains a common property.</li>
+        <li><code>animal</code> – Contains animal-related properties.</li>
+        <li><code>dog</code> – Contains dog-related properties.</li>
+      </ul>
+
+      <div class="code-block p-3">
+        <pre><code>const livingThing = {
+    canBreathe: true
+};
+
+const animal = Object.create(livingThing);
+
+animal.canEat = true;
+
+const dog = Object.create(animal);
+
+dog.name = "Tommy";</code></pre>
+      </div>
+
+      <h5>3. Understanding the Prototype Chain</h5>
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="memory-cell p-2">
+            <strong>dog</strong>
+            <div>Own property: name = "Tommy"</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]] link</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>animal</strong>
+            <div>Own property: canEat = true</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]] link</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>livingThing</strong>
+            <div>Own property: canBreathe = true</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]] link</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Object.prototype</strong>
+            <div>Built-in object methods</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <badge color="secondary">null – End of prototype chain</badge>
+        </div>
+      </div>
+
+      <p>
+        This connected sequence is called the <strong>Prototype Chain</strong>.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **Why does Object.prototype appear here?** Objects created using object
+        literal syntax, such as <code>livingThing</code>, normally inherit from
+        <code>Object.prototype</code>. The prototype of
+        <code>Object.prototype</code> is <code>null</code>.
+      </div>
+
+      <h5>4. How Does JavaScript Search?</h5>
+      <p>
+        இப்போது ஒவ்வொரு example-ஆகப் பார்ப்போம். JavaScript முதலில் current
+        object-ல் property இருக்கிறதா என்று check செய்யும். கிடைத்துவிட்டால்
+        அங்கேயே தேடுவதை நிறுத்திவிடும். இல்லையென்றால் prototype chain-ல் மேலே
+        செல்லும்.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Example A – Property in the Same Object</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>console.log(dog.name);
+
+// Output: Tommy</code></pre>
+            </div>
+            **Lookup:**
+            <ol class="mb-0">
+              <li>Check <code>dog</code>.</li>
+              <li><code>name</code> found!</li>
+              <li>Stop searching.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Example B – Property in Parent Prototype</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>console.log(dog.canEat);
+
+// Output: true</code></pre>
+            </div>
+            **Lookup:**
+            <ol class="mb-0">
+              <li>Check <code>dog</code> – Not found.</li>
+              <li>Check <code>animal</code> – Found!</li>
+              <li>Stop searching.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Example C – Property Two Levels Above</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>console.log(dog.canBreathe);
+
+// Output: true</code></pre>
+            </div>
+            **Lookup:**
+            <ol class="mb-0">
+              <li>Check <code>dog</code> – Not found.</li>
+              <li>Check <code>animal</code> – Not found.</li>
+              <li>Check <code>livingThing</code> – Found!</li>
+            </ol>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Example D – Property Not Found</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>console.log(dog.canFly);
+
+// Output: undefined</code></pre>
+            </div>
+            **Lookup:**
+            <ol class="mb-0">
+              <li>Check <code>dog</code> – Not found.</li>
+              <li>Check <code>animal</code> – Not found.</li>
+              <li>Check <code>livingThing</code> – Not found.</li>
+              <li>Check <code>Object.prototype</code> – Not found.</li>
+              <li>Reach <code>null</code> – Stop searching.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h5>5. Complete Prototype Lookup Flow</h5>
+      <div class="code-block p-2">
+        <pre><code>Own Object
+    ↓
+Parent Prototype
+    ↓
+Grandparent Prototype
+    ↓
+Next Prototype...
+    ↓
+Object.prototype
+    ↓
+null – Stop searching</code></pre>
+      </div>
+
+      <div class="highlight p-2">
+        **Quick Revision**
+        <ul class="mb-0">
+          <li>
+            <strong>Prototype Chain:</strong> Objects connected through
+            prototype links.
+          </li>
+          <li>
+            <strong>Prototype Lookup:</strong> JavaScript's property-search
+            process through the chain.
+          </li>
+          <li>
+            <strong>First Match:</strong> JavaScript stops searching when it
+            finds the property.
+          </li>
+          <li><strong>null:</strong> Marks the end of the prototype chain.</li>
+          <li>
+            <strong>Not Found:</strong> Property lookup returns
+            <code>undefined</code>.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Property Shadowing -->
+
+      <h3>JavaScript – Property Shadowing</h3>
+
+      <h5>1. What is Property Shadowing?</h5>
+      <p>
+        உங்கள் parent-க்கு ஒரு car இருக்கிறது. உங்களுக்கும் சொந்தமாக ஒரு car
+        இருக்கிறது என்று வைத்துக்கொள்வோம். யாராவது "உங்களிடம் என்ன car
+        இருக்கிறது?" என்று கேட்டால், உங்கள் சொந்த car-ஐத்தான் குறிப்பிடுவீர்கள்;
+        parent-ன் car-ஐ அல்ல.
+      </p>
+      <p>
+        JavaScript-லும் இதேபோன்ற behavior இருக்கிறது. ஒரு object மற்றும் அதன்
+        prototype-ல் ஒரே property name இருந்தால், object-ன் own
+        property-க்குத்தான் முன்னுரிமை கிடைக்கும். இதைத்தான்
+        <strong>Property Shadowing</strong> என்கிறோம்.
+      </p>
+
+      <h5>2. Basic Example</h5>
+      <div class="code-block p-3">
+        <pre><code>const parent = {
+    role: "Manager"
+};
+
+const employee = Object.create(parent);
+
+employee.name = "Raj";
+
+console.log(employee.role); // Manager</code></pre>
+      </div>
+
+      <p>
+        இங்கே <code>employee</code> object-ல் <code>role</code> என்ற own
+        property இல்லை. எனவே JavaScript அதன் prototype-ல் தேடி
+        <code>"Manager"</code> value-ஐக் கண்டுபிடிக்கிறது.
+      </p>
+
+      <h5>3. Now Add the Same Property to the Child</h5>
+      <div class="code-block p-3">
+        <pre><code>employee.role = "Developer";
+
+console.log(employee.role);
+
+// Output: Developer</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **What happened?**
+        <ol class="mb-0">
+          <li>
+            JavaScript முதலில் <code>employee</code> object-ஐ check செய்கிறது.
+          </li>
+          <li>அதில் own property <code>role</code> கிடைக்கிறது.</li>
+          <li><code>"Developer"</code> value-ஐ return செய்கிறது.</li>
+          <li>
+            Prototype-ல் இருக்கும் <code>"Manager"</code> value-ஐ இந்த lookup-ல்
+            பயன்படுத்தாது.
+          </li>
+        </ol>
+      </div>
+
+      <p>
+        Parent-ன் <code>role</code> property இன்னும் அங்கேதான் இருக்கிறது. ஆனால்
+        child-ன் own property காரணமாக அது property lookup-ல் மறைக்கப்படுகிறது.
+        இதுதான் <strong>Property Shadowing</strong>.
+      </p>
+
+      <h5>4. Another Example – Salary</h5>
+      <div class="code-block p-3">
+        <pre><code>const parent = {
+    salary: 50000
+};
+
+const child = Object.create(parent);
+
+child.salary = 30000;
+
+console.log(child.salary); 
+console.log(parent.salary);
+console.log(Object.hasOwn(child, "salary"));
+
+delete child.salary;
+
+console.log(child.salary);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>30000
+50000
+true
+50000</code></pre>
+      </div>
+
+      <h5>5. Understand Each Step</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>What happens?</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>child.salary</code></td>
+              <td>Child-ன் own salary property கிடைக்கிறது.</td>
+              <td><code>30000</code></td>
+            </tr>
+            <tr>
+              <td><code>parent.salary</code></td>
+              <td>Parent property மாறவில்லை.</td>
+              <td><code>50000</code></td>
+            </tr>
+            <tr>
+              <td><code>Object.hasOwn(child, "salary")</code></td>
+              <td>Child-க்கு own salary property இருக்கிறது.</td>
+              <td><code>true</code></td>
+            </tr>
+            <tr>
+              <td><code>delete child.salary</code></td>
+              <td>Child-ன் own salary property நீக்கப்படுகிறது.</td>
+              <td>Property deleted</td>
+            </tr>
+            <tr>
+              <td><code>child.salary</code></td>
+              <td>Child-ல் கிடைக்காததால் prototype-ல் மீண்டும் தேடுகிறது.</td>
+              <td><code>50000</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>6. Visualize Property Shadowing</h5>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            **Before Shadowing**
+            <div class="memory-diagram p-2 mt-2 text-center">
+              <div class="memory-cell p-2">
+                <strong>child</strong>
+                <div>name: "Raj"</div>
+                <div>salary: Not found</div>
+              </div>
+              <div class="my-1">↓ Prototype link</div>
+              <div class="memory-cell p-2">
+                <strong>parent</strong>
+                <div>salary: 50000</div>
+              </div>
+              <div class="text-success mt-1">Lookup result: 50000</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            **After Shadowing**
+            <div class="memory-diagram p-2 mt-2 text-center">
+              <div class="memory-cell p-2">
+                <strong>child</strong>
+                <div>name: "Raj"</div>
+                <div>salary: 30000</div>
+              </div>
+              <div class="my-1">↓ Prototype link</div>
+              <div class="memory-cell p-2">
+                <strong>parent</strong>
+                <div>salary: 50000</div>
+              </div>
+              <div class="text-success mt-1">Lookup result: 30000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Quick Revision**
+        <ul class="mb-0">
+          <li>Child-ல் property இல்லையென்றால் → Prototype-ல் தேடும்.</li>
+          <li>
+            Child-லும் prototype-லும் ஒரே property இருந்தால் → Child property
+            wins.
+          </li>
+          <li>
+            Parent property மாற்றப்படாது; அது shadow செய்யப்பட்டிருக்கும்.
+          </li>
+          <li>
+            <code>delete child.salary</code> → Child-ன் own property மட்டும்
+            நீங்கும்; பின்னர் prototype property மீண்டும் கிடைக்கும்.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Inheritance using Constructor Functions -->
+
+      <h3>Inheritance using Constructor Functions</h3>
+
+      <h5>1. Parent Constructor Function</h5>
+      <p>
+        Employee application உருவாக்குகிறோம் என்று வைத்துக்கொள்வோம். முதலில்
+        <code>Person</code> என்ற parent constructor function உருவாக்குவோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function Person(name, email) {
+    this.name = name;
+    this.email = email;
+}
+
+Person.prototype.login = function() {
+    console.log(this.name + " logged in");
+};
+
+const person1 = new Person("Raj", "raj@gmail.com");
+const person2 = new Person("Kumar", "kumar@gmail.com");</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Here we have:**
+        <ul class="mb-0">
+          <li>
+            <code>name</code> and <code>email</code> – Individual properties.
+          </li>
+          <li>
+            <code>login()</code> – Shared method available through
+            <code>Person.prototype</code>.
+          </li>
+        </ul>
+        ஒவ்வொரு object-க்கும் தனித்தனி data இருக்கும். ஆனால்
+        <code>login()</code>
+        method-ஐ இரண்டும் share செய்கின்றன.
+      </div>
+
+      <h5>2. Create a Child Constructor</h5>
+      <p>
+        இப்போது <code>Developer</code> என்ற child constructor உருவாக்குவோம்.
+        Developer என்பவர் ஒரு Person தான். ஆனால் அவருக்கு கூடுதலாக
+        <code>language</code> என்ற property இருக்கும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function Developer(name, email, language) {
+    this.name = name;
+    this.email = email;
+    this.language = language;
+}</code></pre>
+      </div>
+
+      <p>
+        இங்கே கவனியுங்கள். Parent constructor-ல் ஏற்கனவே எழுதிய
+        <code>name</code> மற்றும் <code>email</code> initialization-ஐ மீண்டும்
+        எழுதுகிறோம். இந்த code duplication-ஐத் தவிர்க்க inheritance உதவுகிறது.
+      </p>
+
+      <h5>3. Reuse Parent Constructor using Person.call()</h5>
+      <p>
+        Parent constructor-ஐ மீண்டும் பயன்படுத்த
+        <strong><code>Person.call(this, name, email)</code></strong>
+        பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function Developer(name, email, language) {
+
+    Person.call(this, name, email);
+
+    this.language = language;
+}</code></pre>
+      </div>
+
+      **Understand this line:**
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Person</code></td>
+              <td>Parent constructor function.</td>
+            </tr>
+            <tr>
+              <td><code>.call()</code></td>
+              <td>
+                Function-ஐ குறிப்பிட்ட <code>this</code> value-உடன் execute
+                செய்கிறது.
+              </td>
+            </tr>
+            <tr>
+              <td><code>this</code></td>
+              <td>தற்போதைய Developer object.</td>
+            </tr>
+            <tr>
+              <td><code>name, email</code></td>
+              <td>Parent constructor-க்கு அனுப்பப்படும் arguments.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **What happens when we create a Developer?**
+        <div class="code-block p-2 mt-1">
+          <pre><code>const developer1 = new Developer(
+    "Raj",
+    "raj@gmail.com",
+    "JavaScript"
+);</code></pre>
+        </div>
+        <code>Person.call(this, name, email)</code> மூலம் parent constructor,
+        <code>developer1</code> object-ஐ <code>this</code> ஆகப் பயன்படுத்தி
+        <code>name</code> மற்றும் <code>email</code> properties-ஐ initialize
+        செய்கிறது.
+      </div>
+
+      <h5>4. Connect Child and Parent Prototypes</h5>
+      <p>
+        இப்போது ஒரு முக்கியமான விஷயம்: <code>Person.call()</code> parent
+        constructor-ன் initialization logic-ஐ மட்டும் reuse செய்கிறது. அது
+        prototype connection-ஐ உருவாக்காது.
+      </p>
+      <p>
+        அதனால் parent-ன் shared <code>login()</code> method-ஐ Developer
+        instances-ம் பயன்படுத்துவதற்கு prototype chain-ஐ connect செய்ய வேண்டும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>Developer.prototype = Object.create(Person.prototype);</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **What does this line do?**
+
+        <code>Object.create(Person.prototype)</code> ஒரு புதிய prototype
+        object-ஐ உருவாக்குகிறது. அதன் <code>[[Prototype]]</code> link,
+        <code>Person.prototype</code>-ஐச் சுட்டும். அந்த புதிய object-ஐ
+        <code>Developer.prototype</code>-ஆக assign செய்கிறோம். இதனால் Developer
+        instances, <code>Person.prototype</code>-ல் இருக்கும் shared methods-ஐ
+        inherit செய்ய முடியும்.
+      </div>
+
+      <h5>5. Reset the constructor Property</h5>
+      <div class="code-block p-2">
+        <pre><code>Developer.prototype.constructor = Developer;</code></pre>
+      </div>
+
+      <p>
+        மேலே <code>Developer.prototype</code>-ஐ புதிய object-ஆக மாற்றியதால்,
+        அதன் inherited <code>constructor</code> property இன்னும்
+        <code>Person</code>-ஐக் குறிக்கும்.
+      </p>
+      <p>
+        எனவே <code>constructor</code> property-ஐ மீண்டும்
+        <code>Developer</code>-ஐக் குறிக்கும்படி அமைக்கிறோம்.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **Remember:** இது prototype inheritance-க்கு கட்டாயமான step அல்ல. ஆனால்
+        <code>developer1.constructor</code> சரியான constructor-ஐக் காட்டுவதற்காக
+        இந்த assignment பயன்படுத்தப்படுகிறது.
+      </div>
+
+      <h5>6. Add a Developer-specific Method</h5>
+      <div class="code-block p-3">
+        <pre><code>Developer.prototype.writeCode = function() {
+    console.log(this.name + " writes " + this.language);
+};</code></pre>
+      </div>
+
+      <p>
+        <code>writeCode()</code> என்பது Developer-க்கு மட்டும் தேவையான method.
+        அதனால் அதை <code>Developer.prototype</code>-ல் சேர்க்கிறோம்.
+      </p>
+
+      <h5>7. Complete Example – Constructor Function Inheritance</h5>
+      <div class="code-block p-3">
+        <pre><code>// Parent constructor
+function Person(name, email) {
+    this.name = name;
+    this.email = email;
+}
+
+// Parent shared method
+Person.prototype.login = function() {
+    console.log(this.name + " logged in");
+};
+
+// Child constructor
+function Developer(name, email, language) {
+    Person.call(this, name, email);
+
+    this.language = language;
+}
+
+// Connect child and parent prototypes
+Developer.prototype = Object.create(Person.prototype);
+
+// Reset constructor reference
+Developer.prototype.constructor = Developer;
+
+// Developer-specific method
+Developer.prototype.writeCode = function() {
+    console.log(this.name + " writes " + this.language);
+};
+
+// Create object
+const developer1 = new Developer(
+    "Raj",
+    "raj@gmail.com",
+    "JavaScript"
+);
+
+// Use inherited and own methods
+developer1.login();
+developer1.writeCode();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj logged in
+Raj writes JavaScript</code></pre>
+      </div>
+
+      <h5>8. How Does Prototype Lookup Work?</h5>
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="memory-cell p-2">
+            <strong>developer1</strong>
+            <div>name, email, language</div>
+            <small>Own properties</small>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]]</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Developer.prototype</strong>
+            <div>writeCode()</div>
+            <small>Developer-specific method</small>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]]</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Person.prototype</strong>
+            <div>login()</div>
+            <small>Parent shared method</small>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <badge color="secondary">Object.prototype → null</badge>
+        </div>
+      </div>
+
+      <p>When calling <code>developer1.login()</code>, JavaScript searches:</p>
+      <ol>
+        <li><code>developer1</code> – Method not found.</li>
+        <li><code>Developer.prototype</code> – Method not found.</li>
+        <li><code>Person.prototype</code> – <code>login()</code> found!</li>
+      </ol>
+
+      <h5>9. Two Important Lines – Quick Comparison</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Person.call(this, name, email)</code></td>
+              <td>
+                Parent constructor logic-ஐ reuse செய்து child object-ன் own
+                properties-ஐ initialize செய்கிறது.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code
+                  >Developer.prototype = Object.create(Person.prototype)</code
+                >
+              </td>
+              <td>
+                Child மற்றும் parent இடையே prototype chain connection
+                உருவாக்குகிறது.
+              </td>
+            </tr>
+            <tr>
+              <td><code>Developer.prototype.constructor = Developer</code></td>
+              <td>Child prototype-ன் constructor reference-ஐ சரிசெய்கிறது.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li><strong>call():</strong> Reuse parent constructor logic.</li>
+          <li>
+            <strong>Object.create():</strong> Connect parent and child
+            prototypes.
+          </li>
+          <li>
+            <strong>constructor assignment:</strong> Restore the correct
+            constructor reference.
+          </li>
+          <li>
+            <strong>Prototype lookup:</strong> Child can access both its own
+            methods and inherited parent methods.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: JavaScript Classes -->
+
+      <h3>JavaScript Classes</h3>
+
+      <h5>1. What are Classes?</h5>
+      <p>
+        JavaScript classes provide a cleaner syntax for creating objects and
+        defining their behaviour. They still use JavaScript's prototype
+        mechanism
+        <strong>underneath</strong> (உள்ளுக்குள் / அடிப்படையில்).
+      </p>
+
+      <p>
+        நம்முடைய Employee Application-ஐ எடுத்துக்கொள்வோம். ஒவ்வொரு
+        employee-க்கும் தனிப்பட்ட data இருக்கும். ஆனால்
+        <code>login()</code> போன்ற common functionality-ஐ எல்லோரும் share
+        செய்யலாம்.
+      </p>
+
+      <h5>2. Creating a Class</h5>
+      <div class="code-block p-3">
+        <pre><code>class Employee {
+
+    constructor(name, email) {
+        this.name = name;
+        this.email = email;
+    }
+
+    login() {
+        console.log(this.name + " logged in");
+    }
+}</code></pre>
+      </div>
+
+      **Understanding the Class:**
+
+      <div class="row g-2">
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>Class</strong>
+            <p class="mb-0">
+              <code>Employee</code> என்பது ஒரு particular type of object-க்கான
+              structure மற்றும் behaviour-ஐ define செய்கிறது.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>Constructor</strong>
+            <p class="mb-0">
+              <code>constructor()</code> ஒவ்வொரு employee object-க்கும் தேவையான
+              properties-ஐ initialize செய்கிறது.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>Methods</strong>
+            <p class="mb-0">
+              <code>login()</code> போன்ற shared behaviour-ஐ define செய்கிறது.
+              இவை class-ன் prototype-ல் வைக்கப்படுகின்றன.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h5>3. Creating Objects from a Class</h5>
+      <div class="code-block p-3">
+        <pre><code>const emp1 = new Employee("Raj", "raj@gmail.com");
+const emp2 = new Employee("Kumar", "kumar@gmail.com");
+
+emp1.login();
+emp2.login();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj logged in
+Kumar logged in</code></pre>
+      </div>
+
+      <p>
+        இரண்டு objects-க்கும் தனித்தனியாக <code>name</code> மற்றும்
+        <code>email</code> properties இருக்கும். ஆனால் இரண்டும் ஒரே
+        <code>login()</code> method-ஐ share செய்கின்றன.
+      </p>
+
+      <h5>4. Verify Shared Methods</h5>
+      <div class="code-block p-3">
+        <pre><code>console.log(emp1.login === emp2.login);
+// true
+
+console.log(Object.hasOwn(emp1, "login"));
+// false
+
+console.log(emp1.login === Employee.prototype.login);
+// true</code></pre>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Result</th>
+              <th>Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>emp1.login === emp2.login</code></td>
+              <td><span class="text-success">true</span></td>
+              <td>
+                இரண்டு instances-ம் ஒரே method reference-ஐப் பயன்படுத்துகின்றன.
+              </td>
+            </tr>
+            <tr>
+              <td><code>Object.hasOwn(emp1, "login")</code></td>
+              <td><span class="text-danger">false</span></td>
+              <td><code>login()</code> emp1-ன் own property அல்ல.</td>
+            </tr>
+            <tr>
+              <td><code>emp1.login === Employee.prototype.login</code></td>
+              <td><span class="text-success">true</span></td>
+              <td>
+                <code>login()</code> method <code>Employee.prototype</code>-ல்
+                இருக்கிறது.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>5. Inheritance Using extends</h5>
+      <p>
+        ஒரு class மற்றொரு class-ன் accessible properties மற்றும் methods-ஐ
+        inherit செய்ய <code>extends</code> keyword பயன்படுத்தப்படுகிறது.
+        Instance methods prototype chain வழியாகக் கிடைக்கின்றன.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Person {
+    constructor(name) {
+        this.name = name;
+    }
+
+    login() {
+        console.log(this.name + " logged in");
+    }
+}
+
+class Developer extends Person {
+    constructor(name, language) {
+        super(name);
+        this.language = language;
+    }
+
+    writeCode() {
+        console.log(this.name + " writes " + this.language);
+    }
+}
+
+const developer1 = new Developer("Raj", "JavaScript");
+
+developer1.login();
+developer1.writeCode();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj logged in
+Raj writes JavaScript</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:**
+        <ul class="mb-0">
+          <li>
+            <code>extends</code> – Child class-ஐ parent class-உடன் inherit செய்ய
+            இணைக்கிறது.
+          </li>
+          <li>
+            <code>super()</code> – Child constructor-ல் parent constructor-ஐ
+            call செய்கிறது.
+          </li>
+          <li>
+            <code>login()</code> – Parent class-ன் prototype வழியாகக்
+            கிடைக்கிறது.
+          </li>
+          <li><code>writeCode()</code> – Developer class-ன் சொந்த method.</li>
+        </ul>
+      </div>
+
+      <h5>6. Constructor Function vs Class</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Constructor Function</th>
+              <th>Class</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>function Person() {}</code></td>
+              <td><code>class Person {}</code></td>
+            </tr>
+            <tr>
+              <td><code>this.name = name;</code></td>
+              <td><code>this.name = name;</code></td>
+            </tr>
+            <tr>
+              <td><code>Person.prototype.login = function() {}</code></td>
+              <td><code>login() {}</code></td>
+            </tr>
+            <tr>
+              <td><code>new Person()</code></td>
+              <td><code>new Person()</code></td>
+            </tr>
+            <tr>
+              <td>
+                <code>Object.create()</code> + prototype assignment for
+                inheritance
+              </td>
+              <td><code>extends</code> + <code>super()</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li>
+            <strong>Class:</strong> Object structure மற்றும் behaviour define
+            செய்கிறது.
+          </li>
+          <li>
+            <strong>Constructor:</strong> Instance-specific properties
+            initialize செய்கிறது.
+          </li>
+          <li>
+            <strong>Methods:</strong> Instances பொதுவாக prototype வழியாக share
+            செய்கின்றன.
+          </li>
+          <li>
+            <strong>extends:</strong> Class inheritance-ஐ எளிதாக எழுத உதவுகிறது.
+          </li>
+          <li>
+            <strong>Important:</strong> Classes புதிய inheritance mechanism
+            அல்ல; JavaScript prototype mechanism-க்கு cleaner syntax
+            வழங்குகின்றன.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: new with Classes -->
+
+      <h3>new with Classes</h3>
+
+      <h5>1. Classes Require new</h5>
+      <p>
+        JavaScript Classes-ஐ பயன்படுத்தி objects உருவாக்கும்போது, கட்டாயமாக
+        <code>new</code> keyword பயன்படுத்த வேண்டும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>// Correct – Using new
+const emp1 = new Employee("Raj", "raj@gmail.com");
+
+// Incorrect – Without new
+const emp3 = Employee("Raj", "raj@gmail.com");</code></pre>
+      </div>
+
+      <div class="error-box p-2 mb-2">
+        **Error:**
+        <div class="code-block p-2 mt-1">
+          <pre><code>TypeError: Class constructor Employee cannot be invoked without 'new'</code></pre>
+        </div>
+        Class constructor-ஐ <code>new</code> இல்லாமல் directly call செய்ய
+        JavaScript அனுமதிக்காது.
+      </div>
+
+      <h5>2. Why Do We Need new?</h5>
+      <p><code>new Employee()</code> பயன்படுத்தும்போது JavaScript:</p>
+      <ol>
+        <li>புதிய employee object-ஐ உருவாக்குகிறது.</li>
+        <li>
+          அந்த object's prototype-ஐ <code>Employee.prototype</code>-உடன்
+          இணைக்கிறது.
+        </li>
+        <li>
+          <code>constructor()</code> method-ஐ புதிய object-ஐ
+          <code>this</code>-ஆக வைத்து execute செய்கிறது.
+        </li>
+        <li>உருவாக்கப்பட்ட object-ஐ return செய்கிறது.</li>
+      </ol>
+
+      <h5>3. constructor() vs login()</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>constructor()</th>
+              <th>login()</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instance உருவாக்கும்போது தானாக execute ஆகும்.</td>
+              <td>தேவைப்படும்போது method call செய்யப்படுகிறது.</td>
+            </tr>
+            <tr>
+              <td>Individual properties-ஐ initialize செய்கிறது.</td>
+              <td>Shared behaviour-ஐ வழங்குகிறது.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>name</code>, <code>email</code> போன்ற properties ஒவ்வொரு
+                object-லும் உருவாகின்றன.
+              </td>
+              <td><code>Employee.prototype</code>-ல் store செய்யப்படுகிறது.</td>
+            </tr>
+            <tr>
+              <td>ஒவ்வொரு instance creation-லும் execute ஆகும்.</td>
+              <td>ஒவ்வொரு instance-ம் ஒரே shared method-ஐப் பயன்படுத்தலாம்.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2">
+        **Quick Revision**
+        <ul class="mb-0">
+          <li>
+            <strong><code>new Employee()</code>:</strong> New instance
+            உருவாக்குகிறது.
+          </li>
+          <li>
+            <strong><code>constructor()</code>:</strong> Instance-specific
+            properties initialize செய்கிறது.
+          </li>
+          <li>
+            <strong><code>login()</code>:</strong> Instances share செய்யும்
+            prototype method.
+          </li>
+          <li>
+            <strong>Without new:</strong> Class constructor-ஐ call செய்தால்
+            <code>TypeError</code> வரும்.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Inheritance using extends -->
+
+      <h3>Inheritance using extends</h3>
+
+      <h5>1. Step 1 – Create the Parent Class</h5>
+      <p>
+        முதலில் common properties மற்றும் methods கொண்ட Parent class
+        உருவாக்குவோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Employee {
+
+    constructor(name, email) {
+        this.name = name;
+        this.email = email;
+    }
+
+    login() {
+        console.log(this.name + " logged in");
+    }
+}</code></pre>
+      </div>
+
+      <h5>2. Step 2 – Create the Child Class using extends</h5>
+      <div class="code-block p-3">
+        <pre><code>class Developer extends Employee {
+
+    writeCode() {
+        console.log(this.name + " writes code");
+    }
+}</code></pre>
+      </div>
+
+      <p>
+        இந்த line-ஐக் கவனியுங்கள்:
+        <code>class Developer extends Employee</code>
+      </p>
+
+      <p>
+        இதன் அர்த்தம்: <strong>Developer inherits from Employee.</strong>
+        அதாவது Developer class, Employee class-ல் இருக்கும் accessible
+        properties மற்றும் methods-ஐப் பயன்படுத்த முடியும்.
+      </p>
+
+      <h5>3. Step 3 – Create a Developer Object</h5>
+      <div class="code-block p-3">
+        <pre><code>const dev1 = new Developer("Raj", "raj@gmail.com");
+
+dev1.login();
+dev1.writeCode();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj logged in
+Raj writes code</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Notice something interesting!**
+
+        <code>Developer</code> class-ல் நாம்
+        <code>constructor()</code> எழுதவில்லை. ஆனாலும்
+        <code>new Developer("Raj", "raj@gmail.com")</code>
+        வேலை செய்கிறது.
+      </div>
+
+      <!-- Topic: Default Constructor in Derived Classes -->
+
+      <h5>4.Default Constructor – When Child Class Has No Constructor</h5>
+
+      <p>
+        Child class-ல் <code>constructor()</code> எழுதவில்லை என்றால், JavaScript
+        தானாகவே ஒரு default derived constructor வழங்குகிறது. அது received
+        arguments அனைத்தையும் parent constructor-க்கு forward செய்கிறது.
+      </p>
+
+      <h5>1. Without Explicit Constructor</h5>
+      <div class="code-block p-3">
+        <pre><code>class User {
+    constructor(name) {
+        this.name = name;
+    }
+
+    login() {
+        console.log(this.name + " logged in");
+    }
+}
+
+class Admin extends User {
+
+    // No constructor written
+
+    manageUsers() {
+        console.log("Managing users");
+    }
+}
+
+const admin = new Admin("Raj");
+
+console.log(admin.name);
+// Raj
+
+admin.login();
+// Raj logged in</code></pre>
+      </div>
+
+      <p>
+        இங்கே நாம் <code>Admin</code> class-ல் constructor எழுதவில்லை. எனவே
+        JavaScript internally வழங்கும் default constructor conceptually இப்படிச்
+        செயல்படும்:
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Admin extends User {
+
+    constructor(...args) {
+        super(...args);
+    }
+
+    manageUsers() {
+        console.log("Managing users");
+    }
+}</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        <strong>Important:</strong>
+        <code>new Admin("Raj")</code> மூலம் அனுப்பப்படும் arguments, default
+        derived constructor வழியாக <code>User</code> constructor-க்கு forward
+        செய்யப்படுகின்றன.
+      </div>
+
+      <h5>2. With Explicit Constructor</h5>
+
+      <p>
+        நாம் Child class-ல் சொந்தமாக constructor எழுதினால், Parent constructor-ஐ
+        call செய்ய <code>super()</code> நாமே explicitly எழுத வேண்டும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Admin extends User {
+
+    constructor(name) {
+        super(name);
+    }
+
+    manageUsers() {
+        console.log("Managing users");
+    }
+}
+
+const admin = new Admin("Raj");
+
+console.log(admin.name);
+// Raj</code></pre>
+      </div>
+
+      <h5>3. What If We Write super() Without Arguments?</h5>
+
+      <div class="code-block p-3">
+        <pre><code>class Admin extends User {
+
+    constructor() {
+        super();
+    }
+}
+
+const admin = new Admin("Raj");
+
+console.log(admin.name);
+
+// Output: undefined</code></pre>
+      </div>
+
+      <p>ஏன் <code>undefined</code>?</p>
+      <ul>
+        <li>Child constructor-ல் எந்த parameter-ம் declare செய்யவில்லை.</li>
+        <li>
+          <code>super()</code> எந்த argument-யும் parent constructor-க்கு
+          அனுப்பவில்லை.
+        </li>
+        <li>
+          அதனால் <code>User</code> constructor-ன் <code>name</code> parameter
+          <code>undefined</code> ஆகிறது.
+        </li>
+      </ul>
+
+      <h5>4. Two Situations – Quick Comparison</h5>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Situation</th>
+              <th>Behaviour</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Child constructor omitted</td>
+              <td>
+                Default constructor automatically forwards arguments using
+                <code>super(...args)</code>.
+              </td>
+            </tr>
+            <tr>
+              <td>Child constructor explicitly written</td>
+              <td>
+                We must call <code>super()</code> ourselves before using
+                <code>this</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>super(name)</code></td>
+              <td>Forwards the name value to the parent constructor.</td>
+            </tr>
+            <tr>
+              <td><code>super()</code></td>
+              <td>Calls the parent constructor without arguments.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2">
+        <strong>Final Mental Model:</strong>
+        <ul class="mb-0">
+          <li>
+            <strong>No child constructor:</strong> JavaScript automatically
+            forwards arguments to the parent.
+          </li>
+          <li>
+            <strong>Custom child constructor:</strong> We must explicitly call
+            <code>super()</code>.
+          </li>
+          <li>
+            <strong>super(name):</strong> Passes the name to the parent
+            constructor.
+          </li>
+          <li>
+            <strong>super() before this:</strong> Always required in a derived
+            class constructor.
+          </li>
+        </ul>
+      </div>
+
+      <h5>5. Understanding Inherited Methods</h5>
+      <p>இன்னொரு example பார்ப்போம்:</p>
+
+      <div class="code-block p-3">
+        <pre><code>class Employee {
+    login() {
+        console.log("Logged in");
+    }
+}
+
+class Manager extends Employee {
+    manageTeam() {
+        console.log("Managing team");
+    }
+}
+
+const manager1 = new Manager();
+
+manager1.login();
+manager1.manageTeam();</code></pre>
+      </div>
+
+      <p>
+        இப்போது <code>manager1.login()</code> call செய்யும்போது, JavaScript
+        prototype chain வழியாக method-ஐத் தேடுகிறது.
+      </p>
+
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="memory-cell p-2">
+            <strong>manager1</strong>
+            <small>Instance</small>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]]</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Manager.prototype</strong>
+            <div>manageTeam()</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]]</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Employee.prototype</strong>
+            <div>login()</div>
+            <badge color="success">Method found!</badge>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <badge color="secondary">Object.prototype → null</badge>
+        </div>
+      </div>
+
+      **JavaScript lookup order:**
+      <ol>
+        <li><code>manager1</code> – <code>login()</code> not found.</li>
+        <li>
+          <code>Manager.prototype</code> – <code>login()</code> not found.
+        </li>
+        <li><code>Employee.prototype</code> – <code>login()</code> found!</li>
+      </ol>
+
+      <h5>6. Important Clarification – Does JavaScript Copy Methods?</h5>
+      <p>
+        இல்லை! JavaScript Employee class அல்லது அதன் methods அனைத்தையும் Manager
+        class-க்குள் copy செய்யாது.
+      </p>
+      <p>
+        அதற்குப் பதிலாக prototype relationship உருவாக்குகிறது. அந்த connection
+        காரணமாக Manager instances, Employee-ன் prototype-ல் இருக்கும் methods-ஐ
+        access செய்ய முடிகிறது.
+      </p>
+
+      <h5>7. Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>extends</code></td>
+              <td>
+                Parent class-இலிருந்து Child class inherit செய்ய உதவுகிறது.
+              </td>
+            </tr>
+            <tr>
+              <td><code>super()</code></td>
+              <td>Parent constructor-ஐ call செய்கிறது.</td>
+            </tr>
+            <tr>
+              <td>Default constructor</td>
+              <td>
+                Child constructor இல்லாதபோது arguments-ஐ parent-க்கு forward
+                செய்கிறது.
+              </td>
+            </tr>
+            <tr>
+              <td>Prototype Chain</td>
+              <td>Inherited methods-ஐ lookup செய்ய உதவுகிறது.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+
+        <ul class="mb-0">
+          <li><strong>extends:</strong> Establishes class inheritance.</li>
+          <li><strong>super():</strong> Calls the parent constructor.</li>
+          <li>
+            <strong>Child object:</strong> Can use its own methods and inherited
+            parent methods.
+          </li>
+          <li>
+            <strong>Underneath:</strong> JavaScript uses the prototype chain;
+            methods are not copied into child objects.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: super – Parent Constructor & Methods -->
+
+      <h3>JavaScript – super Keyword</h3>
+
+      <h5>1. What is super()?</h5>
+      <p>
+        <code>super()</code> என்பது Child class-ல் இருந்து Parent class-ன்
+        constructor-ஐ call செய்யப் பயன்படுகிறது.
+      </p>
+
+      <p>நம்முடைய Employee Application-ஐ எடுத்துக்கொள்வோம்:</p>
+
+      - **Employee:** Common properties – name, email. - **Manager:** Additional
+      property – department.
+
+      <h5>2. Parent Class – Employee</h5>
+      <div class="code-block p-2">
+        <pre><code>class Employee {
+    constructor(name, email) {
+        this.name = name;
+        this.email = email;
+    }
+}</code></pre>
+      </div>
+
+      <h5>3. Child Class – Manager</h5>
+      <div class="code-block p-3">
+        <pre><code>class Manager extends Employee {
+
+    constructor(name, email, department) {
+
+        super(name, email);
+
+        this.department = department;
+    }
+}</code></pre>
+      </div>
+
+      <p>இந்த line என்ன செய்கிறது?</p>
+      <div class="code-block p-2">
+        <pre><code>super(name, email);</code></pre>
+      </div>
+
+      <p>
+        இது Parent class-ன் <code>Employee</code> constructor-ஐ call செய்கிறது.
+        அதாவது Manager object-க்குத் தேவையான common employee properties-ஐ Parent
+        constructor மூலம் initialize செய்கிறோம்.
+      </p>
+
+      <h5>4. Create a Manager Object</h5>
+      <div class="code-block p-3">
+        <pre><code>const manager1 = new Manager(
+    "Raj",
+    "raj@gmail.com",
+    "IT"
+);
+
+console.log(manager1);</code></pre>
+      </div>
+
+      **Resulting Object:**
+      <div class="code-block p-2">
+        <pre><code>{
+    name: "Raj",
+    email: "raj@gmail.com",
+    department: "IT"
+}</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **What happens here?**
+        <ol class="mb-0">
+          <li>
+            <code>Employee</code> constructor – <code>name</code> மற்றும்
+            <code>email</code> initialize செய்கிறது.
+          </li>
+          <li>
+            <code>Manager</code> constructor –
+            <code>department</code> initialize செய்கிறது.
+          </li>
+          <li>
+            மூன்று properties-ம் ஒரே <code>manager1</code> object-ல்
+            உருவாகின்றன.
+          </li>
+        </ol>
+      </div>
+
+      <div class="highlight p-2 mb-2">
+        **Important:** <code>super()</code> தனியாக ஒரு Employee object
+        உருவாக்குவதில்லை. அது Parent constructor-ஐ call செய்து, தற்போதைய Child
+        instance-ஐ initialize செய்கிறது.
+      </div>
+
+      <h5>5. Why Must super() Be Called Before this?</h5>
+      <p>
+        Derived class (Child class) constructor-ல் <code>super()</code> call
+        செய்வதற்கு முன்பு <code>this</code> பயன்படுத்தக்கூடாது.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="error-box p-2 h-100">
+            <strong>Incorrect Order</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>class Manager extends Employee {
+    constructor(name, email, department) {
+        this.department = department;
+
+        super(name, email);
+    }
+}</code></pre>
+            </div>
+            <small
+              ><code>super()</code> call செய்வதற்கு முன்பு
+              <code>this</code> பயன்படுத்துவதால் TypeError ஏற்படும்.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="success-box p-2 h-100">
+            <strong>Correct Order</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>class Manager extends Employee {
+    constructor(name, email, department) {
+        super(name, email);
+
+        this.department = department;
+    }
+}</code></pre>
+            </div>
+            <small
+              >முதலில் Parent constructor call; அதன் பிறகு Child properties
+              initialize செய்யலாம்.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>6. Does super() Work with Multiple Classes?</h5>
+      <p>
+        ஆம்! Multiple levels of inheritance இருந்தாலும் ஒவ்வொரு
+        <code>super()</code> call-ம் immediate parent constructor-ஐ call
+        செய்கிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Person {
+    constructor(name) {
+        this.name = name;
+    }
+}
+
+class Employee extends Person {
+    constructor(name, employeeId) {
+        super(name);
+
+        this.employeeId = employeeId;
+    }
+}
+
+class Developer extends Employee {
+    constructor(name, employeeId, language) {
+        super(name, employeeId);
+
+        this.language = language;
+    }
+}
+
+const dev1 = new Developer(
+    "Raj",
+    101,
+    "JavaScript"
+);
+
+console.log(dev1);</code></pre>
+      </div>
+
+      **Execution Order:**
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="memory-cell p-2">
+            <strong>Developer constructor</strong>
+            <div>super("Raj", 101)</div>
+          </div>
+          <div class="my-1">↓</div>
+          <div class="memory-cell p-2">
+            <strong>Employee constructor</strong>
+            <div>super("Raj")</div>
+            <div>Initialize employeeId</div>
+          </div>
+          <div class="my-1">↓</div>
+          <div class="memory-cell p-2">
+            <strong>Person constructor</strong>
+            <div>Initialize name</div>
+          </div>
+          <div class="my-1">↓</div>
+          <badge color="success">Returns through the constructor chain</badge>
+        </div>
+      </div>
+
+      **Step-by-step execution:**
+      <ol>
+        <li><code>Developer</code> constructor executes.</li>
+        <li>
+          <code>super(name, employeeId)</code> calls immediate parent
+          <code>Employee</code>.
+        </li>
+        <li>
+          <code>Employee</code> executes <code>super(name)</code>, which calls
+          <code>Person</code>.
+        </li>
+        <li><code>Person</code> initializes <code>name</code>.</li>
+        <li>
+          Execution returns to <code>Employee</code>, which initializes
+          <code>employeeId</code>.
+        </li>
+        <li>
+          Execution returns to <code>Developer</code>, which initializes
+          <code>language</code>.
+        </li>
+      </ol>
+
+      **Final Object:**
+      <div class="code-block p-2">
+        <pre><code>{
+    name: "Raj",
+    employeeId: 101,
+    language: "JavaScript"
+}</code></pre>
+      </div>
+
+      <h5>7. Does Every Class Need a Constructor?</h5>
+      <p>
+        இல்லை. ஒரு class-ல் <code>constructor()</code> எழுதுவது optional.
+        தேவையான initialization logic இருந்தால் மட்டும் எழுதலாம்.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>class Employee {
+    login() {
+        console.log("Logged in");
+    }
+}
+
+const emp1 = new Employee();
+
+emp1.login();
+
+// Output: Logged in</code></pre>
+      </div>
+
+      <p>
+        Constructor எழுதவில்லை என்றால் JavaScript default constructor-ஐ
+        வழங்கும். Derived class-ல் அது parent constructor-ஐ arguments-உடன்
+        forward செய்யும்.
+      </p>
+
+      <h5>8. super – Calling Parent Methods</h5>
+      <p>
+        <code>super</code> என்பது Parent constructor-ஐ call செய்ய மட்டும்
+        பயன்படுவதில்லை. Child class method-க்குள் Parent class-ன் method-ஐயும்
+        call செய்யலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Employee {
+
+    work() {
+        console.log("Employee is working");
+    }
+
+    leave() {
+        console.log("Employee is on leave");
+    }
+}
+
+class Developer extends Employee {
+
+    startAction() {
+        super.work();
+        super.leave();
+
+        console.log("Developer is writing code");
+    }
+}
+
+const dev1 = new Developer();
+
+dev1.startAction();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Employee is working
+Employee is on leave
+Developer is writing code</code></pre>
+      </div>
+
+      **How does it work?**
+      <ol>
+        <li>
+          <code>dev1.startAction()</code> மூலம் Child class method-ஐ call
+          செய்கிறோம்.
+        </li>
+        <li>
+          <code>super.work()</code> Parent class-ன் <code>work()</code> method-ஐ
+          execute செய்கிறது.
+        </li>
+        <li>
+          <code>super.leave()</code> Parent class-ன்
+          <code>leave()</code> method-ஐ execute செய்கிறது.
+        </li>
+        <li>அதற்குப் பிறகு Child class-ன் மீதமுள்ள code execute ஆகிறது.</li>
+      </ol>
+
+      <div class="note p-2 mb-2">
+        **Important:** <code>super.work()</code> மற்றும்
+        <code>super.leave()</code> call செய்யும்போது, அந்த methods-க்குள்
+        <code>this</code> என்பது தற்போதைய Child instance-ஐக் குறிக்கும்.
+        Parent-ன் method execute ஆகிறது; ஆனால் தனியாக Parent object
+        உருவாகவில்லை.
+      </div>
+
+      <h5>9. super() vs super.method()</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th><code>super()</code></th>
+              <th><code>super.method()</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Parent constructor-ஐ call செய்கிறது.</td>
+              <td>Parent class-ன் method-ஐ call செய்கிறது.</td>
+            </tr>
+            <tr>
+              <td>Derived constructor-ல் பயன்படுத்தப்படுகிறது.</td>
+              <td>Child class methods-ல் பயன்படுத்தப்படுகிறது.</td>
+            </tr>
+            <tr>
+              <td>Child instance initialization-க்கு உதவுகிறது.</td>
+              <td>Parent behavior-ஐ reuse செய்ய உதவுகிறது.</td>
+            </tr>
+            <tr>
+              <td><code>super(name, email)</code></td>
+              <td><code>super.work()</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li>
+            <strong><code>super()</code>:</strong> Calls the immediate parent
+            constructor.
+          </li>
+          <li>
+            <strong>Why first?</strong> Child constructor-ல்
+            <code>this</code> பயன்படுத்துவதற்கு முன்பு
+            <code>super()</code> அவசியம்.
+          </li>
+          <li>
+            <strong><code>super.method()</code>:</strong> Calls a method from
+            the parent class.
+          </li>
+          <li>
+            <strong>Multiple inheritance levels:</strong> ஒவ்வொரு
+            <code>super()</code> immediate parent-ஐ மட்டுமே call செய்கிறது.
+          </li>
+          <li>
+            <strong>Constructor:</strong> Optional; எழுதவில்லை என்றால் default
+            constructor கிடைக்கும்.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: JavaScript Class Methods -->
+
+      <h3>JavaScript – Class Methods</h3>
+
+      JavaScript Classes-ல் methods-ஐ முக்கியமாக மூன்று வகைகளில்
+      புரிந்துகொள்ளலாம்: - Instance Methods - Method Overriding - Static Methods
+
+      <h5>1. Instance Methods</h5>
+      <p>
+        Instance methods என்பது ஒரு class-ல் define செய்யப்பட்டு, அந்த class-ன்
+        instances மூலம் access செய்யப்படும் methods ஆகும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Employee {
+
+    constructor(name) {
+        this.name = name;
+    }
+
+    login() {
+        console.log(this.name + " logged in");
+    }
+
+    logout() {
+        console.log(this.name + " logged out");
+    }
+}
+
+const emp1 = new Employee("Raj");
+const emp2 = new Employee("Kumar");
+
+emp1.login();
+emp2.login();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj logged in
+Kumar logged in</code></pre>
+      </div>
+
+      <p>
+        இங்கே <code>login()</code> மற்றும் <code>logout()</code> இரண்டும்
+        Instance Methods.
+      </p>
+
+      **How do both instances use the same method?**
+
+      <div class="code-block p-2">
+        <pre><code>console.log(emp1.login === emp2.login);
+
+// Output: true</code></pre>
+      </div>
+
+      <p>
+        <code>login()</code> method ஒரே ஒரு இடத்தில்
+        <code>Employee.prototype</code>-ல் store செய்யப்படுகிறது. இரண்டு
+        instances-ம் அதே method-ஐ share செய்கின்றன.
+      </p>
+
+      <div class="memory-diagram p-2">
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="memory-cell p-2 text-center">
+              <strong>emp1</strong>
+              <div>name: "Raj"</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="memory-cell p-2 text-center">
+              <strong>emp2</strong>
+              <div>name: "Kumar"</div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center my-1">
+          <icon name="arrow-down" color="secondary" size="lg" />
+          <div>Both share the same prototype</div>
+        </div>
+        <div class="memory-cell p-2 text-center">
+          <strong>Employee.prototype</strong>
+          <div>login() | logout()</div>
+        </div>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Why do we get different employee names?**
+
+        <code>emp1.login()</code> என்று call செய்யும்போது
+        <code>this</code> என்பது <code>emp1</code>-ஐக் குறிக்கும்.
+
+        <code>emp2.login()</code> என்று call செய்யும்போது
+        <code>this</code> என்பது <code>emp2</code>-ஐக் குறிக்கும். அதாவது ஒரே
+        shared method, அதை call செய்யும் object-ன் data-வை access செய்கிறது.
+      </div>
+
+      <h5>2. Method Overriding</h5>
+      <p>
+        ஒரு Parent class-ல் method define செய்திருக்கிறோம். ஆனால் Child classes
+        அதே method-க்கு தங்களுக்கேற்ற implementation வழங்க விரும்புகின்றன என்று
+        வைத்துக்கொள்வோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Employee {
+    work() {
+        console.log("Employee is working");
+    }
+}
+
+class Developer extends Employee {
+    work() {
+        console.log("Developer is writing code");
+    }
+}
+
+class Manager extends Employee {
+    work() {
+        console.log("Manager is managing the team");
+    }
+}</code></pre>
+      </div>
+
+      **Calling the methods:**
+      <div class="code-block p-2">
+        <pre><code>const employee = new Employee();
+const developer = new Developer();
+const manager = new Manager();
+
+employee.work();
+developer.work();
+manager.work();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Employee is working
+Developer is writing code
+Manager is managing the team</code></pre>
+      </div>
+
+      <p>
+        Child classes, Parent class-ல் inherit செய்த
+        <code>work()</code> method-க்கு தங்களுடைய சொந்த implementation
+        வழங்குகின்றன. இதுதான் <strong>Method Overriding</strong>.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **How does it work?**
+        <ul class="mb-0">
+          <li>
+            <code>employee.work()</code> – Employee prototype method execute
+            ஆகும்.
+          </li>
+          <li>
+            <code>developer.work()</code> – Developer prototype-ல் உள்ள method
+            முதலில் கிடைப்பதால் அதுவே execute ஆகும்.
+          </li>
+          <li>
+            <code>manager.work()</code> – Manager prototype-ல் உள்ள method
+            execute ஆகும்.
+          </li>
+        </ul>
+      </div>
+
+      <h5>3. Static Methods</h5>
+      <p>
+        Static methods என்பது class-க்குச் சொந்தமான methods. இவற்றை instance
+        மூலம் அல்லாமல், class name மூலமாகவே call செய்கிறோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class Employee {
+
+    static companyDetails() {
+        console.log("ABC Technologies");
+    }
+}
+
+Employee.companyDetails();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>ABC Technologies</code></pre>
+      </div>
+
+      <p>இங்கே method-ஐ class name பயன்படுத்தி call செய்துள்ளோம்:</p>
+
+      <div class="code-block p-2">
+        <pre><code>Employee.companyDetails();</code></pre>
+      </div>
+
+      **Can we call it using an instance?**
+      <div class="code-block p-2">
+        <pre><code>const emp1 = new Employee();
+
+emp1.companyDetails();</code></pre>
+      </div>
+
+      <badge color="danger">TypeError</badge>
+      <text color="secondary" size="sm"
+        >emp1.companyDetails is not a function</text
+      >
+
+      <h5>4. Why Can't an Instance Access a Static Method?</h5>
+      <p>
+        Static method என்பது class constructor-ன் property. அது
+        <code>Employee.prototype</code>-ல் store செய்யப்படுவதில்லை. எனவே சாதாரண
+        instance-ன் prototype lookup மூலம் அந்த method கிடைக்காது.
+      </p>
+
+      <div class="memory-diagram p-2">
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="memory-cell p-2 text-center">
+              <strong>Employee</strong>
+              <div>static companyDetails()</div>
+              <small>Class itself</small>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="memory-cell p-2 text-center">
+              <strong>emp1</strong>
+              <div>Instance properties</div>
+              <small>Instance object</small>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-2">
+          <badge color="success">Employee.companyDetails() ✓</badge>
+          <div class="mt-1">
+            <badge color="danger">emp1.companyDetails() ✕</badge>
+          </div>
+        </div>
+      </div>
+
+      <h5>5. Instance Methods vs Static Methods</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Instance Methods</th>
+              <th>Static Methods</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instances மூலம் call செய்யப்படும்.</td>
+              <td>Class name மூலம் call செய்யப்படும்.</td>
+            </tr>
+            <tr>
+              <td>Class prototype-ல் store செய்யப்படும்.</td>
+              <td>Class constructor-ல் store செய்யப்படும்.</td>
+            </tr>
+            <tr>
+              <td>
+                Instance data-வை <code>this</code> மூலம் access செய்யலாம்.
+              </td>
+              <td>Instance இல்லாமல் class-level operations செய்யலாம்.</td>
+            </tr>
+            <tr>
+              <td><code>emp1.login()</code></td>
+              <td><code>Employee.companyDetails()</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Quick Revision**
+        <ul class="mb-0">
+          <li>
+            <strong>Instance Methods:</strong> Instances share செய்யும் methods;
+            prototype-ல் இருக்கும்.
+          </li>
+          <li>
+            <strong>Method Overriding:</strong> Child class, inherited
+            method-க்கு சொந்த implementation வழங்குவது.
+          </li>
+          <li>
+            <strong>Static Methods:</strong> Class-க்குச் சொந்தமான methods;
+            class name மூலம் call செய்யப்படும்.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Built-in Prototypes -->
+
+      <h3>JavaScript – Built-in Prototypes</h3>
+
+      <h5>1. What are Built-in Prototypes?</h5>
+      <p>
+        JavaScript provides built-in objects such as Array, String, Number,
+        Object, Date, Map and Set. These objects have their own prototypes
+        containing commonly used methods and properties.
+      </p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>Array</strong>
+            <div><code>Array.prototype</code></div>
+            <small>push(), map(), filter(), reduce()</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>String</strong>
+            <div><code>String.prototype</code></div>
+            <small>toUpperCase(), slice(), includes()</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>Number</strong>
+            <div><code>Number.prototype</code></div>
+            <small>toFixed(), toString()</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>Object</strong>
+            <div><code>Object.prototype</code></div>
+            <small>toString(), hasOwnProperty()</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>Date</strong>
+            <div><code>Date.prototype</code></div>
+            <small>getFullYear(), getMonth()</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>Map / Set</strong>
+            <div><code>Map.prototype</code>, <code>Set.prototype</code></div>
+            <small>get(), set(), add(), has()</small>
+          </div>
+        </div>
+      </div>
+
+      <h5>2. Array.prototype</h5>
+      <p>
+        ஒரு Array உருவாக்கும்போது, JavaScript வழங்கும் built-in methods-ஐ நாம்
+        பயன்படுத்துகிறோம். உதாரணமாக <code>push()</code>.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const numbers = [10, 20, 30];
+
+numbers.push(40);
+
+console.log(numbers);
+
+// Output: [10, 20, 30, 40]</code></pre>
+      </div>
+
+      <p>
+        ஒரு கேள்வி: <code>push()</code> method-ஐ நாம் உருவாக்கவே இல்லை.
+        அப்படியிருக்கும்போது அது எப்படி கிடைக்கிறது?
+      </p>
+
+      <p>
+        JavaScript இந்த method-ஐ <strong><code>Array.prototype</code></strong>
+        மூலம் வழங்குகிறது.
+      </p>
+
+      <h5>3. Verify the Prototype Connection</h5>
+      <div class="code-block p-3">
+        <pre><code>console.log(
+    Object.getPrototypeOf(numbers) === Array.prototype
+);
+
+// Output: true</code></pre>
+      </div>
+
+      <p>
+        இதன் அர்த்தம்: <code>numbers</code> array-ன் internal
+        <code>[[Prototype]]</code> link, <code>Array.prototype</code>-ஐச்
+        சுட்டுகிறது.
+      </p>
+
+      <h5>4. Is push() an Own Property?</h5>
+      <div class="code-block p-3">
+        <pre><code>console.log(
+    Object.hasOwn(numbers, "push")
+);
+
+// Output: false</code></pre>
+      </div>
+
+      <p>
+        <code>push()</code> method <code>numbers</code> array-ல் நேரடியாக இல்லை.
+        அது <code>Array.prototype</code>-ல் இருக்கிறது.
+      </p>
+
+      <h5>5. Verify That Both Use the Same Method</h5>
+      <div class="code-block p-3">
+        <pre><code>console.log(
+    numbers.push === Array.prototype.push
+);
+
+// Output: true</code></pre>
+      </div>
+
+      <p>
+        இதன் மூலம் <code>numbers.push</code> மற்றும்
+        <code>Array.prototype.push</code> இரண்டும் ஒரே function reference என்பதை
+        உறுதி செய்கிறோம்.
+      </p>
+
+      <h5>6. Complete Prototype Lookup</h5>
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="memory-cell p-2">
+            <strong>numbers</strong>
+            <div>[10, 20, 30, 40]</div>
+            <small>Array instance</small>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]]</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Array.prototype</strong>
+            <div>push(), pop(), map(), filter(), reduce()...</div>
+            <badge color="success">push() found here</badge>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+            <small>[[Prototype]]</small>
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Object.prototype</strong>
+            <div>Common object methods</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <badge color="secondary">null – End of chain</badge>
+        </div>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Quick Revision**
+        <ul class="mb-0">
+          <li>
+            <code>Array.prototype</code> – Common array methods இருக்கும் இடம்.
+          </li>
+          <li>
+            <code>Object.getPrototypeOf(numbers)</code> – Array-ன் prototype-ஐக்
+            காட்டுகிறது.
+          </li>
+          <li>
+            <code>Object.hasOwn(numbers, "push")</code> – <code>false</code>,
+            ஏனெனில் push own property அல்ல.
+          </li>
+          <li>
+            <code>numbers.push === Array.prototype.push</code> –
+            <code>true</code>, இரண்டும் ஒரே method reference.
+          </li>
+          <li>
+            JavaScript prototype lookup மூலம் built-in methods-ஐக் கண்டுபிடித்து
+            பயன்படுத்துகிறது.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

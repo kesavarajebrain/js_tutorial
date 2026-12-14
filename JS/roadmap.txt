@@ -213,17 +213,17 @@ Pattern problems ✅
 ✅ Event delegation
 
 📌 Prototype & Advanced JavaScript
-⏳ What is Prototype?
-⏳ Prototype Chain
-⏳ Property lookup through prototype chain
-⏳ Inheritance
-⏳ Constructor Functions
-⏳ new + Constructor Functions
-⏳ Classes
-⏳ new with Classes — deeper understanding
-⏳ extends
-⏳ super
-⏳ Class methods
+✅ What is Prototype?
+✅ Prototype Chain
+✅ Property lookup through prototype chain
+✅ Inheritance
+✅ Constructor Functions
+✅ new + Constructor Functions
+✅ Classes
+✅ new with Classes — deeper understanding
+✅ extends
+✅ super
+✅ Class methods
 
 📌 ES6+ Features
 ⏳ Rest Operator
@@ -231,6 +231,7 @@ Pattern problems ✅
 ✅ Destructuring — object usage already completed; consolidate here
 ✅ Optional Chaining — already completed; consolidate here
 ⏳ Nullish Coalescing ??
+⏳ Type Coercion, implicit conversion, explicit conversion, NaN,safe numeric validation
 ⏳ Template Literals
 ⏳ Default Parameters
 ⏳ Enhanced Object Literals
