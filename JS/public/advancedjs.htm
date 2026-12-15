@@ -1,0 +1,1652 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="./css/index.css" />
+    <title>Array | Js Zero to Hero</title>
+  </head>
+  <body>
+    <button id="scrollTopBtn" title="Go to top">⬆</button>
+    <a href="./index.html" rel="noopener noreferrer" class="mt-3">
+      <button class="btn btn-primary">← Back</button>
+    </a>
+    <div class="container-fluid">
+      <!-- Topic: Rest Parameters vs Spread Syntax -->
+
+      <h3>Rest Parameters vs Spread Syntax (...)</h3>
+
+      <p>
+        JavaScript-ல் Rest மற்றும் Spread இரண்டிற்கும் ஒரே மூன்று dots
+        (<code>...</code>) பயன்படுத்தப்படுகிறது. ஆனால் இவை இரண்டு வெவ்வேறு
+        operations செய்கின்றன.
+      </p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <div class="success-box p-2 h-100">
+            <strong>REST – Collect</strong>
+            <p class="mb-0">
+              Multiple values-ஐ ஒரு array அல்லது object-ஆக collect செய்கிறது.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="note p-2 h-100">
+            <strong>SPREAD – Expand</strong>
+            <p class="mb-0">
+              Array அல்லது object values/properties-ஐ expand செய்கிறது.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h5>1. Rest Parameters – Collecting Multiple Values</h5>
+      <p>
+        ஒரு application-ல் மாணவர்களுடைய multiple marks-ஐப் பெற வேண்டும் என்று
+        வைத்துக்கொள்வோம். எத்தனை marks arguments-ஆக வரும் என்பது முன்கூட்டியே
+        தெரியாது. இதற்குத்தான் Rest Parameters பயன்படுகின்றன.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function calculateTotal(...marks) {
+    console.log(marks);
+}
+
+calculateTotal(80, 90, 75, 85);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>[80, 90, 75, 85]</code></pre>
+      </div>
+
+      <p>
+        <code>...marks</code> என்பது function-க்கு அனுப்பப்படும் remaining
+        arguments அனைத்தையும் ஒரு array-ஆக collect செய்கிறது.
+      </p>
+
+      <h5>2. Practical Example – Calculate Total</h5>
+      <div class="code-block p-3">
+        <pre><code>function calculateTotal(...marks) {
+    let total = 0;
+
+    for (const mark of marks) {
+        total += mark;
+    }
+
+    return total;
+}
+
+console.log(calculateTotal(80, 90, 75, 85));
+
+// Output: 330</code></pre>
+      </div>
+
+      <p>இந்த function different numbers of arguments-ஐ ஏற்றுக்கொள்ளும்:</p>
+      <div class="code-block p-2">
+        <pre><code>calculateTotal(80, 90);
+calculateTotal(80, 90, 75);
+calculateTotal(80, 90, 75, 85, 95);</code></pre>
+      </div>
+
+      <p>
+        ஒவ்வொரு முறையும் function-ஐ மாற்ற வேண்டியதில்லை. Rest Parameters மூலம்
+        தேவையான எண்ணிக்கையில் arguments அனுப்பலாம்.
+      </p>
+
+      <h5>3. Rest with Normal Parameters</h5>
+      <p>Rest Parameters-ஐ normal parameters உடனும் பயன்படுத்தலாம்.</p>
+
+      <div class="code-block p-3">
+        <pre><code>function employeeDetails(name, email, ...skills) {
+    console.log(name);
+    console.log(email);
+    console.log(skills);
+}
+
+employeeDetails(
+    "Raj",
+    "raj@gmail.com",
+    "Angular",
+    "React",
+    "Node.js"
+);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj
+raj@gmail.com
+["Angular", "React", "Node.js"]</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important Rule – Rest must be the last parameter.**
+
+        <div class="row g-2 mt-1">
+          <div class="col-md-6">
+            <div class="success-box p-2 h-100">
+              <strong>Correct</strong>
+              <div class="code-block p-1 mt-1">
+                <pre><code>function example(name, ...values) {}</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="error-box p-2 h-100">
+              <strong>Incorrect</strong>
+              <div class="code-block p-1 mt-1">
+                <pre><code>function example(...values, name) {}</code></pre>
+              </div>
+              <small>SyntaxError – Rest parameter must be last.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h5>4. Rest with Array Destructuring</h5>
+      <p>
+        Rest Parameters மட்டுமல்லாமல், array destructuring-லும் remaining
+        elements-ஐ collect செய்ய Rest syntax பயன்படுகிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const skills = [
+    "Angular",
+    "React",
+    "Node.js",
+    "MongoDB"
+];
+
+const [primarySkill, ...otherSkills] = skills;
+
+console.log(primarySkill);
+// Angular
+
+console.log(otherSkills);
+// ["React", "Node.js", "MongoDB"]</code></pre>
+      </div>
+
+      <p>
+        இங்கே முதல் element <code>primarySkill</code>-ல் assign ஆகிறது. மீதமுள்ள
+        elements அனைத்தும் <code>otherSkills</code> என்ற புதிய array-ல் collect
+        செய்யப்படுகின்றன.
+      </p>
+
+      <h5>5. Rest with Object Destructuring</h5>
+      <div class="code-block p-3">
+        <pre><code>const employee = {
+    name: "Raj",
+    email: "raj@gmail.com",
+    department: "IT",
+    location: "Chennai"
+};
+
+const { name, ...otherDetails } = employee;
+
+console.log(name);
+// Raj
+
+console.log(otherDetails);
+// {
+//     email: "raj@gmail.com",
+//     department: "IT",
+//     location: "Chennai"
+// }</code></pre>
+      </div>
+
+      <p>
+        இங்கே <code>name</code> property தனியாக extract செய்யப்படுகிறது.
+        மீதமுள்ள properties அனைத்தும் <code>otherDetails</code> என்ற புதிய
+        object-ல் collect செய்யப்படுகின்றன.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **Remember:** Array மற்றும் Object destructuring-ல் Rest syntax
+        பயன்படுத்தும்போது, remaining elements அல்லது properties அனைத்தும் ஒரே
+        புதிய array அல்லது object-ல் collect செய்யப்படும். Rest element அந்த
+        destructuring pattern-ன் கடைசியில் இருக்க வேண்டும்.
+      </div>
+
+      <h5>6. Spread Syntax – Expanding Values</h5>
+      <p>
+        Spread syntax ஒரு array-ல் இருக்கும் elements-ஐ individual values-ஆக
+        expand செய்கிறது. இரண்டு arrays-ஐ combine செய்ய இதைப் பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const frontendSkills = ["Angular", "React"];
+
+const backendSkills = ["Node.js", "Express"];
+
+const allSkills = [...frontendSkills, ...backendSkills];
+
+console.log(allSkills);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>["Angular", "React", "Node.js", "Express"]</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **How does it work?**
+
+        <ul class="mb-0">
+          <li>
+            <code>...frontendSkills</code> – Frontend array elements-ஐ expand
+            செய்கிறது.
+          </li>
+          <li>
+            <code>...backendSkills</code> – Backend array elements-ஐ expand
+            செய்கிறது.
+          </li>
+          <li>
+            இரண்டு arrays-ன் elements-ம் புதிய <code>allSkills</code> array-ல்
+            சேர்கின்றன.
+          </li>
+        </ul>
+      </div>
+
+      <h5>7. Rest vs Spread – Side-by-Side Comparison</h5>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>REST – Collect</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>function test(...values) {
+    console.log(values);
+}
+
+test(10, 20, 30);</code></pre>
+            </div>
+            <div class="text-center">
+              <icon name="arrow-down" color="secondary" size="lg" />
+              <div class="memory-cell p-2">
+                <strong>[10, 20, 30]</strong>
+                <small class="d-block">Collected into an array</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>SPREAD – Expand</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const developers = ["Raj", "Kumar"];
+
+console.log(...developers);</code></pre>
+            </div>
+            <div class="text-center">
+              <icon name="arrow-down" color="secondary" size="lg" />
+              <div class="memory-cell p-2">
+                <strong>"Raj", "Kumar"</strong>
+                <small class="d-block">Expanded into individual values</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h5>8. How to Identify Rest vs Spread?</h5>
+      <p>
+        ஒரே three dots (<code>...</code>) இருப்பதால் குழப்பம் வரலாம். அதை
+        identify செய்ய ஒரு simple trick:
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="success-box p-2 h-100">
+            <strong>Collecting remaining values?</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>function test(...values) {}
+
+// REST</code></pre>
+            </div>
+            <badge color="success">REST</badge>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="note p-2 h-100">
+            <strong>Expanding existing values?</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>test(...developers);
+
+// SPREAD</code></pre>
+            </div>
+            <badge color="info">SPREAD</badge>
+          </div>
+        </div>
+      </div>
+
+      <h5>9. Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Syntax</th>
+              <th>Where used?</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>function test(...values)</code></td>
+              <td>Function parameters</td>
+              <td>Collect arguments into an array.</td>
+            </tr>
+            <tr>
+              <td><code>const [a, ...rest] = arr</code></td>
+              <td>Array destructuring</td>
+              <td>Collect remaining elements.</td>
+            </tr>
+            <tr>
+              <td><code>const {a, ...rest} = obj</code></td>
+              <td>Object destructuring</td>
+              <td>Collect remaining properties.</td>
+            </tr>
+            <tr>
+              <td><code>test(...developers)</code></td>
+              <td>Function call</td>
+              <td>Expand array elements into arguments.</td>
+            </tr>
+            <tr>
+              <td><code>[...arr1, ...arr2]</code></td>
+              <td>Array creation</td>
+              <td>Expand elements into a new array.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+
+        <ul class="mb-0">
+          <li><strong>REST:</strong> Multiple values → One collection.</li>
+          <li>
+            <strong>SPREAD:</strong> One collection → Individual values /
+            properties.
+          </li>
+          <li>Function definition <code>...values</code> → Rest.</li>
+          <li>Function call <code>...developers</code> → Spread.</li>
+          <li>
+            Context தான் அந்த three dots Rest-ஆ அல்லது Spread-ஆ என்பதைத்
+            தீர்மானிக்கிறது.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Nullish Coalescing (??) -->
+
+      <h3>JavaScript – Nullish Coalescing (??)</h3>
+
+      <h5>1. What is Nullish Coalescing?</h5>
+      <p>
+        ஒரு API employee-ன் experience-ஐ return செய்கிறது என்று
+        வைத்துக்கொள்வோம். Experience கிடைக்கவில்லை என்றால்
+        <code>"Not provided"</code> என்று display செய்ய விரும்புகிறோம்.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const employee = {
+    name: "Raj",
+    experience: 0
+};</code></pre>
+      </div>
+
+      <h5>2. The Problem with || (Logical OR)</h5>
+      <div class="code-block p-3">
+        <pre><code>const experience =
+    employee.experience || "Not provided";
+
+console.log(experience);
+
+// Output: Not provided</code></pre>
+      </div>
+
+      <div class="error-box p-2 mb-2">
+        **What is the problem?** Employee-ன் experience உண்மையில்
+        <code>0</code>. Zero ஒரு valid value. ஆனால் <code>||</code> zero-வை
+        falsy value-ஆகக் கருதுவதால் fallback value-ஐ return செய்கிறது.
+      </div>
+
+      <h5>3. Solution – Nullish Coalescing (??)</h5>
+      <p>
+        <code>??</code> operator, left-hand value
+        <strong>null அல்லது undefined</strong>
+        ஆக இருந்தால் மட்டுமே right-hand fallback value-ஐ பயன்படுத்தும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const employee = {
+    name: "Raj",
+    experience: 0
+};
+
+const experience =
+    employee.experience ?? "Not provided";
+
+console.log(experience);
+
+// Output: 0</code></pre>
+      </div>
+
+      <badge color="success">Zero is preserved!</badge>
+
+      <h5>4. || vs ?? – Important Difference</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Value</th>
+              <th><code>value || "Default"</code></th>
+              <th><code>value ?? "Default"</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0</code></td>
+              <td>Default</td>
+              <td><span class="text-success">0</span></td>
+            </tr>
+            <tr>
+              <td><code>""</code></td>
+              <td>Default</td>
+              <td><span class="text-success">""</span></td>
+            </tr>
+            <tr>
+              <td><code>false</code></td>
+              <td>Default</td>
+              <td><span class="text-success">false</span></td>
+            </tr>
+            <tr>
+              <td><code>null</code></td>
+              <td>Default</td>
+              <td>Default</td>
+            </tr>
+            <tr>
+              <td><code>undefined</code></td>
+              <td>Default</td>
+              <td>Default</td>
+            </tr>
+            <tr>
+              <td><code>"Raj"</code></td>
+              <td>Raj</td>
+              <td>Raj</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>|| – Checks Falsy Values</strong>
+            <p class="mb-0">
+              <code>0</code>, <code>""</code>, <code>false</code>,
+              <code>null</code>, <code>undefined</code> போன்ற falsy values-க்கு
+              fallback பயன்படுத்தும்.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>?? – Checks Nullish Values</strong>
+            <p class="mb-0">
+              <code>null</code> மற்றும் <code>undefined</code> ஆகிய இரண்டு
+              values-க்கு மட்டுமே fallback பயன்படுத்தும்.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h5>5. Providing Default Values – API Example</h5>
+      <p>
+        API-யில் city மற்றும் age values கிடைக்கின்றன. Data missing ஆக இருந்தால்
+        மட்டும் default values பயன்படுத்த வேண்டும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const user = {
+    name: "Raj",
+    city: "",
+    age: 0
+};
+
+const city = user.city ?? "Chennai";
+const age = user.age ?? 30;
+
+console.log(city); // ""
+console.log(age);  // 0</code></pre>
+      </div>
+
+      <p>
+        Empty string மற்றும் zero இரண்டும் <code>null</code> அல்லது
+        <code>undefined</code> அல்ல. எனவே அவற்றின் original values preserve
+        செய்யப்படுகின்றன.
+      </p>
+
+      <h5>6. Traditional Approach – Using if</h5>
+      <p>
+        API-யிலிருந்து department கிடைக்கவில்லை என்றால்
+        <code>"General"</code> என்ற default value கொடுக்க வேண்டும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const employee = {
+    name: "Raj",
+    department: null
+};
+
+let department;
+
+if (
+    employee.department === null ||
+    employee.department === undefined
+) {
+    department = "General";
+} else {
+    department = employee.department;
+}
+
+console.log(department);
+
+// Output: General</code></pre>
+      </div>
+
+      <h5>7. Simplify the Same Logic using ??</h5>
+      <div class="code-block p-3">
+        <pre><code>const employee = {
+    name: "Raj",
+    department: null
+};
+
+const department = employee.department ?? "General";
+
+console.log(department);
+
+// Output: General</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:** <code>??</code> தானாகவே null/undefined check செய்து,
+        அதற்கேற்ற value-ஐத் தேர்வு செய்கிறது. நீளமான if condition தேவையில்லை.
+      </div>
+
+      <h5>8. Handling API Responses</h5>
+      <div class="code-block p-3">
+        <pre><code>const apiResponse = {
+    username: "Raj",
+    experience: 0,
+    designation: null
+};
+
+const username = apiResponse.username ?? "Guest";
+const experience = apiResponse.experience ?? "Not provided";
+const designation = apiResponse.designation ?? "Developer";
+
+console.log(username);
+console.log(experience);
+console.log(designation);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj
+0
+Developer</code></pre>
+      </div>
+
+      <h5>9. Default Configuration Values in Functions</h5>
+      <p>
+        Function-க்கு arguments அனுப்பும்போது, value
+        <code>null</code> அல்லது <code>undefined</code> என்றால் மட்டும் default
+        configuration பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function createUser(name, role) {
+
+    const userRole = role ?? "Customer";
+
+    console.log(name, userRole);
+}
+
+createUser("Raj", "Admin");
+createUser("Kumar", null);
+createUser("John", undefined);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj Admin
+Kumar Customer
+John Customer</code></pre>
+      </div>
+
+      <h5>10. Optional Chaining + Nullish Coalescing</h5>
+      <p>
+        Nested API response-ல் property இருக்கிறதா என்று பாதுகாப்பாக access
+        செய்து, value missing என்றால் default value வழங்க இந்த இரண்டு
+        operators-ஐயும் சேர்த்துப் பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const response = {
+    user: {
+        profile: {
+            city: "Chennai"
+        }
+    }
+};
+
+const city = response?.user?.profile?.city ?? "Unknown";
+
+console.log(city);
+
+// Output: Chennai</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **How does this combination work?**
+        <ul class="mb-0">
+          <li>
+            <code>?.</code> – Nested property missing அல்லது nullish ஆக
+            இருந்தால் error ஏற்படாமல் <code>undefined</code> return செய்கிறது.
+          </li>
+          <li>
+            <code>??</code> – Result <code>null</code> அல்லது
+            <code>undefined</code> என்றால் fallback value வழங்குகிறது.
+          </li>
+        </ul>
+      </div>
+
+      <h5>11. Important Rule – Mixing ?? with || or &amp;&amp;</h5>
+      <p>
+        <code>??</code> operator-ஐ <code>||</code> அல்லது
+        <code>&amp;&amp;</code>
+        உடன் parentheses இல்லாமல் நேரடியாக mix செய்ய JavaScript அனுமதிக்காது.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="error-box p-2 h-100">
+            <strong>Incorrect – SyntaxError</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const result =
+    value ?? fallback || "Default";</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="success-box p-2 h-100">
+            <strong>Correct – Use Parentheses</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const result =
+    (value ?? fallback) || "Default";</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h5>12. Additional Operator – Nullish Assignment (??=)</h5>
+      <p>
+        <code>??=</code> என்பது left-hand variable அல்லது property
+        <code>null</code> அல்லது <code>undefined</code> ஆக இருந்தால் மட்டுமே
+        default value assign செய்கிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>let username = null;
+
+username ??= "Guest";
+
+console.log(username);
+
+// Output: Guest</code></pre>
+      </div>
+
+      <h5>13. Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Operator</th>
+              <th>Purpose</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>||</code></td>
+              <td>Falsy value இருந்தால் fallback.</td>
+              <td><code>0 || 10</code> → <code>10</code></td>
+            </tr>
+            <tr>
+              <td><code>??</code></td>
+              <td>Nullish value இருந்தால் fallback.</td>
+              <td><code>0 ?? 10</code> → <code>0</code></td>
+            </tr>
+            <tr>
+              <td><code>?.</code></td>
+              <td>Safe property access.</td>
+              <td><code>user?.profile</code></td>
+            </tr>
+            <tr>
+              <td><code>??=</code></td>
+              <td>Nullish என்றால் மட்டும் assign செய்யும்.</td>
+              <td><code>name ??= "Guest"</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li><strong>||</strong> → Checks all falsy values.</li>
+          <li>
+            <strong>??</strong> → Checks only <code>null</code> and
+            <code>undefined</code>.
+          </li>
+          <li><strong>?.</strong> → Safely accesses nested properties.</li>
+          <li>
+            <strong>??=</strong> → Assigns a fallback only for nullish values.
+          </li>
+        </ul>
+        **Remember:** Zero, empty string and false are valid values. Use
+        <code>??</code> when these values should be preserved.
+      </div>
+      <hr />
+      <!-- Topic: JavaScript Type Coercion -->
+
+      <h3>JavaScript – Type Coercion</h3>
+
+      <h5>1. What is Type Coercion?</h5>
+      <p>
+        ஒரு Employee API, working days-ஐ string format-ல் return செய்கிறது என்று
+        வைத்துக்கொள்வோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const workingDays = "29";
+const salaryPerDay = 350;
+
+const salary = workingDays * salaryPerDay;
+
+console.log(salary);
+
+// Output: 10150</code></pre>
+      </div>
+
+      <p>இங்கே கவனியுங்கள்:</p>
+      <ul>
+        <li><code>workingDays</code> → String (<code>"29"</code>)</li>
+        <li><code>salaryPerDay</code> → Number (<code>350</code>)</li>
+      </ul>
+
+      <p>
+        String மற்றும் Number இரண்டையும் multiply செய்தாலும் JavaScript எப்படி
+        <code>10150</code> கொடுத்தது?
+      </p>
+
+      <p>
+        JavaScript தானாகவே <code>"29"</code> என்ற string-ஐ number
+        <code>29</code>-ஆக மாற்றி multiplication செய்தது. இந்த automatic
+        conversion-தான் <strong>Implicit Type Coercion</strong>.
+      </p>
+
+      <h5>2. Two Types of Type Conversion</h5>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>1. Implicit Conversion</strong>
+            <p>
+              JavaScript தானாகவே ஒரு data type-ஐ மற்றொரு type-ஆக மாற்றுகிறது.
+            </p>
+            <div class="code-block p-2">
+              <pre><code>console.log("29" * 350);
+
+// Output: 10150</code></pre>
+            </div>
+            <small
+              >We didn't explicitly convert the string. JavaScript did it
+              automatically.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>2. Explicit Conversion</strong>
+            <p>
+              நாமே JavaScript conversion functions மூலம் type-ஐ மாற்றுகிறோம்.
+            </p>
+            <div class="code-block p-2">
+              <pre><code>const workingDays = "29";
+
+const days = Number(workingDays);
+
+console.log(days);
+
+// Output: 29</code></pre>
+            </div>
+            <small
+              >Here, we explicitly converted the string into a number using
+              Number().</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>3. Important JavaScript Behaviour – The + Operator</h5>
+      <div class="code-block p-2">
+        <pre><code>console.log("29" + 5);
+
+// Output: "295"</code></pre>
+      </div>
+
+      <p>
+        ஏன் JavaScript <code>34</code> என்று return செய்யவில்லை? இங்கு
+        <code>+</code> operator string concatenation செய்கிறது. ஒரு operand
+        string ஆக இருப்பதால் மற்ற operand-ஐயும் string-ஆக மாற்றி இரண்டையும்
+        இணைக்கிறது.
+      </p>
+
+      **Compare all four operators:**
+
+      <div class="code-block p-3">
+        <pre><code>console.log("29" + 5); // "295"
+console.log("29" - 5); // 24
+console.log("29" * 5); // 145
+console.log("29" / 5); // 5.8</code></pre>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Operator</th>
+              <th>Behaviour</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>+</code></td>
+              <td>String concatenation</td>
+              <td><code>"295"</code></td>
+            </tr>
+            <tr>
+              <td><code>-</code></td>
+              <td>Numeric conversion</td>
+              <td><code>24</code></td>
+            </tr>
+            <tr>
+              <td><code>*</code></td>
+              <td>Numeric conversion</td>
+              <td><code>145</code></td>
+            </tr>
+            <tr>
+              <td><code>/</code></td>
+              <td>Numeric conversion</td>
+              <td><code>5.8</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:** <code>+</code> operator string concatenation அல்லது
+        numeric addition செய்யலாம். <code>-</code>, <code>*</code>,
+        <code>/</code> போன்ற arithmetic operators numeric conversion செய்கின்றன.
+        அதனால் API மற்றும் form values-ஐ handle செய்யும்போது கவனமாக இருக்க
+        வேண்டும்.
+      </div>
+
+      <h5>4. What Happens with Invalid Numeric Values?</h5>
+      <div class="code-block p-3">
+        <pre><code>console.log("Raj" * 350);
+
+// Output: NaN</code></pre>
+      </div>
+
+      <p>
+        <strong>NaN</strong> means <strong>Not-a-Number</strong>. ஒரு value-ஐ
+        valid number-ஆக மாற்ற முடியாதபோது numeric operation-ன் result
+        <code>NaN</code> ஆகலாம்.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>console.log(Number.isNaN("Raj" * 350));
+
+// Output: true</code></pre>
+      </div>
+
+      <h5>5. Number() – Convert into a Number</h5>
+      <p>
+        <code>Number()</code> ஒரு value-ஐ முழுமையான numeric conversion செய்ய
+        முயற்சிக்கிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(Number("29"));      // 29
+console.log(Number("29.5"));    // 29.5
+console.log(Number("Raj"));     // NaN
+console.log(Number(""));        // 0
+console.log(Number(true));      // 1
+console.log(Number(false));     // 0
+console.log(Number(null));      // 0
+console.log(Number(undefined)); // NaN</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important:** <code>Number("")</code> result <code>0</code>. அதேபோல்
+        whitespace-only string-ம் <code>0</code> ஆக convert ஆகும். இது form
+        validation செய்யும்போது கவனிக்க வேண்டிய விஷயம்.
+      </div>
+
+      <h5>6. parseInt() – Extract an Integer</h5>
+      <p>
+        <code>parseInt()</code> ஒரு string-ன் தொடக்கத்தில் இருக்கும் valid
+        integer பகுதியை extract செய்கிறது. Decimal point வந்ததும் அதன் பின்னால்
+        உள்ள decimal portion-ஐ எடுத்துக்கொள்ளாது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(parseInt("29"));       // 29
+console.log(parseInt("29.75"));    // 29
+console.log(parseInt("29days"));   // 29
+console.log(parseInt("Raj"));      // NaN</code></pre>
+      </div>
+
+      <h5>7. parseFloat() – Extract a Decimal Number</h5>
+      <p>
+        <code>parseFloat()</code> ஒரு string-ன் தொடக்கத்தில் இருக்கும் valid
+        decimal number-ஐ extract செய்கிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(parseFloat("29"));
+// 29
+
+console.log(parseFloat("29.75"));
+// 29.75
+
+console.log(parseFloat("29.950days"));
+// 29.95
+
+console.log(parseFloat("Raj"));
+// NaN</code></pre>
+      </div>
+
+      <h5>8. Number() vs parseInt() vs parseFloat()</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Input</th>
+              <th>Number()</th>
+              <th>parseInt()</th>
+              <th>parseFloat()</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>"29"</code></td>
+              <td>29</td>
+              <td>29</td>
+              <td>29</td>
+            </tr>
+            <tr>
+              <td><code>"29.75"</code></td>
+              <td>29.75</td>
+              <td>29</td>
+              <td>29.75</td>
+            </tr>
+            <tr>
+              <td><code>"29days"</code></td>
+              <td>NaN</td>
+              <td>29</td>
+              <td>29</td>
+            </tr>
+            <tr>
+              <td><code>"Raj"</code></td>
+              <td>NaN</td>
+              <td>NaN</td>
+              <td>NaN</td>
+            </tr>
+            <tr>
+              <td><code>""</code></td>
+              <td>0</td>
+              <td>NaN</td>
+              <td>NaN</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **How to choose?**
+        <ul class="mb-0">
+          <li>
+            <strong>Number():</strong> Entire value-ஐ number-ஆக convert செய்ய
+            வேண்டும் என்றால்.
+          </li>
+          <li>
+            <strong>parseInt():</strong> Integer portion மட்டும் தேவைப்பட்டால்.
+          </li>
+          <li>
+            <strong>parseFloat():</strong> Decimal portion உட்பட ஆரம்ப numeric
+            value தேவைப்பட்டால்.
+          </li>
+        </ul>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li>
+            <strong>Type Coercion:</strong> JavaScript automatically converts
+            types when required.
+          </li>
+          <li>
+            <strong>Implicit Conversion:</strong> JavaScript performs the
+            conversion automatically.
+          </li>
+          <li>
+            <strong>Explicit Conversion:</strong> We manually convert using
+            functions such as <code>Number()</code>.
+          </li>
+          <li>
+            <strong>Number():</strong> Converts the entire value into a number.
+          </li>
+          <li>
+            <strong>parseInt():</strong> Extracts an integer from the beginning
+            of a string.
+          </li>
+          <li>
+            <strong>parseFloat():</strong> Extracts a decimal number from the
+            beginning of a string.
+          </li>
+          <li><strong>NaN:</strong> Represents an invalid numeric result.</li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: NaN, Number.isNaN() & Safe Numeric Validation -->
+
+      <h3>NaN, Number.isNaN() and Safe Numeric Validation</h3>
+
+      <h5>1. What is NaN?</h5>
+      <p>
+        ஒரு Employee API-யிலிருந்து working days value வருகிறது என்று
+        வைத்துக்கொள்வோம். ஆனால் அதில் valid number-க்குப் பதிலாக employee name
+        வந்துவிட்டது.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const workingDays = "Raj";
+
+const salary = Number(workingDays) * 350;
+
+console.log(salary);
+
+// Output: NaN</code></pre>
+      </div>
+
+      <p>
+        <strong>NaN</strong> means <strong>Not-a-Number</strong>. ஒரு value-ஐ
+        valid numeric value-ஆக மாற்ற முடியாதபோது அல்லது invalid numeric
+        operation நிகழும்போது NaN கிடைக்கலாம்.
+      </p>
+
+      **Examples:**
+      <div class="code-block p-3">
+        <pre><code>console.log(Number("Raj"));  // NaN
+console.log(Number("Hello")); // NaN
+console.log(10 / "Raj");      // NaN
+console.log(Math.sqrt(-1));   // NaN</code></pre>
+      </div>
+
+      <h5>2. Two Important Behaviours of NaN</h5>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            **NaN is a Number type**
+            <div class="code-block p-2 mt-1">
+              <pre><code>console.log(typeof NaN);
+
+// Output: "number"</code></pre>
+            </div>
+            <small
+              >NaN represents an invalid numeric result, but its JavaScript type
+              is still number.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            **NaN is not equal to itself**
+            <div class="code-block p-2 mt-1">
+              <pre><code>console.log(NaN === NaN);
+
+// Output: false</code></pre>
+            </div>
+            <small
+              >NaN is a special numeric value that is not equal to anything,
+              including itself.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <p>
+        அதனால்தான் NaN இருக்கிறதா என்று check செய்வதற்கு dedicated method
+        பயன்படுத்துகிறோம்.
+      </p>
+
+      <h5>3. Number.isNaN()</h5>
+      <p>
+        ஒரு value உண்மையாகவே <code>NaN</code> ஆக இருக்கிறதா என்று check செய்ய
+        <code>Number.isNaN()</code> பயன்படுத்துகிறோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const result = Number("Raj");
+
+console.log(result);
+// NaN
+
+console.log(Number.isNaN(result));
+// true
+
+console.log(Number.isNaN(100));
+// false
+
+console.log(Number.isNaN("Raj"));
+// false
+
+console.log(Number.isNaN(NaN));
+// true</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important:** <code>Number.isNaN()</code> first converts the value into
+        a number செய்யாது. கொடுக்கப்பட்ட value உண்மையில் NaN தானா என்று மட்டும்
+        check செய்கிறது.
+      </div>
+
+      <h5>4. isNaN() vs Number.isNaN()</h5>
+      <p>
+        JavaScript-ல் global <code>isNaN()</code> என்ற function-ம் இருக்கிறது.
+        இந்த இரண்டு methods-க்கும் முக்கியமான வித்தியாசம் உள்ளது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(isNaN("Raj"));
+
+// Output: true
+
+console.log(Number.isNaN("Raj"));
+
+// Output: false</code></pre>
+      </div>
+
+      **Why are the results different?**
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Global isNaN()</strong>
+            <p>
+              முதலில் value-ஐ Number-ஆக convert செய்ய முயற்சிக்கிறது. பிறகு
+              result NaN-ஆக இருக்கிறதா என்று check செய்கிறது.
+            </p>
+            <div class="code-block p-2">
+              <pre><code>isNaN("Raj");
+
+// Number("Raj") → NaN
+// Result → true</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Number.isNaN()</strong>
+            <p>
+              Automatic type conversion செய்யாது. கொடுக்கப்பட்ட value ஏற்கனவே
+              NaN-ஆக இருக்கிறதா என்று மட்டும் பார்க்கிறது.
+            </p>
+            <div class="code-block p-2">
+              <pre><code>Number.isNaN("Raj");
+
+// "Raj" is a string
+// Result → false</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h5>5. Understanding Your Doubt – isNaN() Returns a Boolean</h5>
+      <p>இந்த example-ஐப் பாருங்கள்:</p>
+
+      <div class="code-block p-3">
+        <pre><code>const res = isNaN("Raj");
+
+console.log(res);
+// true
+
+console.log(typeof res);
+// "boolean"
+
+console.log(Number.isNaN(res));
+// false</code></pre>
+      </div>
+
+      **Why is Number.isNaN(res) false?**
+
+      <ol>
+        <li>
+          <code>isNaN("Raj")</code> முதலில் <code>"Raj"</code>-ஐ Number-ஆக
+          convert செய்ய முயற்சிக்கிறது.
+        </li>
+        <li><code>Number("Raj")</code> என்பது <code>NaN</code>.</li>
+        <li>
+          அதனால் <code>isNaN("Raj")</code> result <code>true</code> என்ற Boolean
+          value ஆகிறது.
+        </li>
+        <li>
+          இப்போது <code>res</code>-ல் NaN இல்லை; Boolean
+          <code>true</code> மட்டுமே இருக்கிறது.
+        </li>
+        <li>எனவே <code>Number.isNaN(true)</code> என்பது <code>false</code>.</li>
+      </ol>
+
+      <div class="note p-2 mb-2">
+        **The exact difference:**
+
+        <div class="table-responsive mt-1">
+          <table class="table table-bordered table-sm align-middle">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Result</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>isNaN("Raj")</code></td>
+                <td>true</td>
+                <td>Coerces string to number first.</td>
+              </tr>
+              <tr>
+                <td><code>Number.isNaN("Raj")</code></td>
+                <td>false</td>
+                <td>String itself is not NaN.</td>
+              </tr>
+              <tr>
+                <td><code>Number.isNaN(Number("Raj"))</code></td>
+                <td>true</td>
+                <td>Number conversion produces NaN.</td>
+              </tr>
+              <tr>
+                <td><code>Number.isNaN(isNaN("Raj"))</code></td>
+                <td>false</td>
+                <td>isNaN() already returned Boolean true.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="highlight p-2 mb-2">
+        **Modern JavaScript Practice:** Numeric conversion செய்த பிறகு NaN check
+        செய்ய
+        <code>Number.isNaN()</code> பயன்படுத்துவது சிறந்தது. Global
+        <code>isNaN()</code> தேவையில்லாமல் type coercion செய்வதால் குழப்பம்
+        ஏற்படலாம்.
+      </div>
+
+      <h5>6. Number.isFinite() – Is This a Valid Finite Number?</h5>
+      <p>
+        <strong>Finite</strong> என்றால் ஒரு number, <code>Infinity</code>,
+        <code>-Infinity</code> அல்லது <code>NaN</code> ஆக இல்லாமல் இருப்பது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(Number.isFinite(100));        // true
+console.log(Number.isFinite(10.5));       // true
+
+console.log(Number.isFinite(NaN));        // false
+console.log(Number.isFinite(Infinity));   // false
+console.log(Number.isFinite(-Infinity));  // false</code></pre>
+      </div>
+
+      **Practical Example:**
+      <div class="code-block p-3">
+        <pre><code>const result = 10 / 0;
+
+console.log(result);
+// Infinity
+
+console.log(Number.isFinite(result));
+// false</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:** <code>Number.isFinite()</code> finite Number-ஆக இருக்கிறதா
+        என்று check செய்கிறது. இது strings-ஐ automatically convert செய்யாது.
+        உதாரணமாக <code>Number.isFinite("100")</code> → <code>false</code>.
+      </div>
+
+      <h5>7. Number.isInteger() – Is This an Integer?</h5>
+      <p>
+        ஒரு value முழு எண்ணா அல்லது decimal number-ஆ என்பதை check செய்ய
+        <code>Number.isInteger()</code> பயன்படுத்துகிறோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(Number.isInteger(100));
+// true
+
+console.log(Number.isInteger(10.5));
+// false
+
+console.log(Number.isInteger(0));
+// true
+
+console.log(Number.isInteger(-25));
+// true
+
+console.log(Number.isInteger(NaN));
+// false
+
+console.log(Number.isInteger(Infinity));
+// false
+
+console.log(Number.isInteger("100"));
+// false</code></pre>
+      </div>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="success-box p-2 h-100">
+            **Integer – true**
+            <div class="code-block p-2 mt-1">
+              <pre><code>Number.isInteger(100);
+// true
+
+Number.isInteger(25);
+// true</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="error-box p-2 h-100">
+            **Not an Integer – false**
+            <div class="code-block p-2 mt-1">
+              <pre><code>Number.isInteger(10.5);
+// false
+
+Number.isInteger("100");
+// false</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h5>8. Number.isSafeInteger() – Is This a Safe Integer?</h5>
+      <p>
+        JavaScript Numbers-க்கு ஒரு maximum safe integer limit உள்ளது. அந்த
+        வரம்பிற்குள் துல்லியமாக represent செய்யக்கூடிய integer-ஆ என்பதை check
+        செய்ய <code>Number.isSafeInteger()</code> பயன்படுத்துகிறோம்.
+      </p>
+
+      <p>JavaScript-ன் safe integer range:</p>
+
+      <div class="code-block p-2">
+        <pre><code>Number.MIN_SAFE_INTEGER
+// -9007199254740991
+
+Number.MAX_SAFE_INTEGER
+//  9007199254740991</code></pre>
+      </div>
+
+      **Examples:**
+      <div class="code-block p-3">
+        <pre><code>console.log(Number.isSafeInteger(100));
+// true
+
+console.log(Number.isSafeInteger(10.5));
+// false
+
+console.log(Number.isSafeInteger(9007199254740991));
+// true
+
+console.log(Number.isSafeInteger(9007199254740992));
+// false
+
+console.log(Number.isSafeInteger(Infinity));
+// false</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Why is 9007199254740992 not a safe integer?** JavaScript Number
+        representation-ல் அந்த range-ஐத் தாண்டிய integers-ஐ அடுத்தடுத்த integer
+        values ஆகத் துல்லியமாக வேறுபடுத்த முடியாது. ஆகவே
+        <code>Number.isSafeInteger()</code> false return செய்கிறது.
+      </div>
+
+      <h5>9. isInteger() vs isSafeInteger()</h5>
+      <p>
+        இந்த இரண்டு methods-க்கும் உள்ள வித்தியாசத்தைப் புரிந்துகொள்ள இந்த
+        example முக்கியம்:
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const value = 9007199254740992;
+
+console.log(Number.isInteger(value));
+// true
+
+console.log(Number.isSafeInteger(value));
+// false</code></pre>
+      </div>
+
+      <p>ஏன் ஒன்று <code>true</code>, இன்னொன்று <code>false</code>?</p>
+
+      <ul>
+        <li>
+          <code>Number.isInteger()</code> – தற்போதைய Number value integer-ஆக
+          இருக்கிறதா என்று மட்டும் பார்க்கிறது.
+        </li>
+        <li>
+          <code>Number.isSafeInteger()</code> – அது integer-ஆகவும், JavaScript
+          safe integer range-க்குள்ளும் இருக்கிறதா என்று check செய்கிறது.
+        </li>
+      </ul>
+
+      <h5>10. Numeric Validation Methods – Comparison</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>What does it check?</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Number.isNaN()</code></td>
+              <td>Value actually NaN-ஆ?</td>
+              <td><code>Number.isNaN(NaN)</code> → true</td>
+            </tr>
+            <tr>
+              <td><code>Number.isFinite()</code></td>
+              <td>Finite number-ஆ?</td>
+              <td><code>Number.isFinite(100)</code> → true</td>
+            </tr>
+            <tr>
+              <td><code>Number.isInteger()</code></td>
+              <td>Integer-ஆ?</td>
+              <td><code>Number.isInteger(10.5)</code> → false</td>
+            </tr>
+            <tr>
+              <td><code>Number.isSafeInteger()</code></td>
+              <td>Safe integer-ஆ?</td>
+              <td><code>Number.isSafeInteger(100)</code> → true</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>11. Complete Example – Safe Employee Salary Validation</h5>
+      <p>
+        இப்போது கற்றுக்கொண்ட validation methods-ஐ Employee Salary Calculation-ல்
+        பயன்படுத்திப் பார்ப்போம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function calculateSalary(workingDays) {
+
+    // Reject empty input
+    if (workingDays.trim() === "") {
+        return "Working days are required";
+    }
+
+    // Convert string into number
+    const days = Number(workingDays);
+
+    // Validate numeric value
+    if (Number.isNaN(days)) {
+        return "Please enter a valid number";
+    }
+
+    // Validate business rule
+    if (!Number.isInteger(days) || days < 0) {
+        return "Working days must be a non-negative integer";
+    }
+
+    // Calculate salary
+    return days * 350;
+}
+
+console.log(calculateSalary("29"));   // 10150
+console.log(calculateSalary("Raj"));  // Error message
+console.log(calculateSalary(""));     // Required message
+console.log(calculateSalary("2.5"));  // Validation message</code></pre>
+      </div>
+
+      <h5>12. Understanding the Validation Flow</h5>
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="memory-cell p-2">
+            <strong>Input: workingDays</strong>
+            <div>"29", "Raj", "", "2.5"</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Empty Input Check</strong>
+            <div>trim() === "" ?</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Number(workingDays)</strong>
+            <div>Convert string into number</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Number.isNaN(days)</strong>
+            <div>Valid numeric conversion?</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Number.isInteger(days) &amp;&amp; days &gt;= 0</strong>
+            <div>Valid working days?</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <badge color="success">Calculate salary: days × 350</badge>
+        </div>
+      </div>
+
+      **Expected Results:** | Input | Result | |---|---| | `"29"` | 10150 | |
+      `"Raj"` | Please enter a valid number | | `""` | Working days are required
+      | | `"2.5"` | Must be a non-negative integer | | `"-5"` | Must be a
+      non-negative integer | | `"0"` | 0 |
+
+      <div class="note p-2 mb-2">
+        **Practical improvement:** The above function expects a string, as HTML
+        form inputs normally provide strings. In production, also consider
+        checking
+        <code>Number.isSafeInteger(days)</code> when the input could contain
+        very large integer values. For this working-days example, ordinary
+        integer validation is sufficient.
+      </div>
+
+      <h5>13. Final Mental Model</h5>
+      <div class="highlight p-2">
+        <ul class="mb-0">
+          <li>
+            <strong>NaN:</strong> Invalid numeric result; its JavaScript type is
+            <code>number</code>.
+          </li>
+          <li>
+            <strong>Number.isNaN():</strong> Checks whether a value is actually
+            NaN without coercion.
+          </li>
+          <li>
+            <strong>isNaN():</strong> Converts the value to a number before
+            checking.
+          </li>
+          <li>
+            <strong>Number.isFinite():</strong> Checks whether a value is a
+            finite number.
+          </li>
+          <li>
+            <strong>Number.isInteger():</strong> Checks whether a value is an
+            integer.
+          </li>
+          <li>
+            <strong>Number.isSafeInteger():</strong> Checks whether an integer
+            is within the safe integer range.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+  <script>
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function () {
+      if (
+        document.body.scrollTop > 100 ||
+        document.documentElement.scrollTop > 100
+      ) {
+        scrollBtn.style.display = "flex";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    scrollBtn.onclick = function () {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    };
+  </script>
+</html>

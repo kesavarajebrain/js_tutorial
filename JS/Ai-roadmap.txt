@@ -1,0 +1,128 @@
+Milestone 1 – JavaScript
+Milestone 2 – TypeScript
+Next
+
+Goal: Become confident building large, maintainable applications with TypeScript.
+
+Topics:
+- Types, interfaces, type aliases, unions and intersections.
+- Type inference, narrowing and type guards.
+- Functions, objects, classes and generics.
+- Utility types, mapped types and advanced types.
+- Async code, modules and strict compiler configuration.
+- Type-safe API responses and error handling.
+Pass condition: Build a small TypeScript application with proper types, generic reusable functions and safe API data handling.
+
+We'll relate the examples to Angular and Node.js. The official TypeScript Handbook is organized around these everyday development skills. 
+typescriptlang.org+1
+
+
+Milestone 3 – Backend Engineering with Node.js
+
+Goal: Become comfortable building the backend that will power AI applications.
+
+Topics:
+- Node.js runtime and event loop.
+- REST APIs and HTTP architecture.
+- Express or Fastify (we'll choose one).
+- Authentication, authorization and validation.
+- PostgreSQL/SQL fundamentals and practical MongoDB usage.
+- Database integration, error handling and testing.
+- File processing, streaming and background jobs.
+- Security, logging and environment configuration.
+Pass condition: Build a working backend with authentication, database operations, validated APIs and automated tests.
+
+This is important because an AI application is still a software application with APIs, databases, users and security requirements. Node's official learning path also covers HTTP, asynchronous work, testing, diagnostics and security. 
+Node.js Learn+1
+
+
+Milestone 4 – Python Fundamentals
+
+Goal: Learn enough Python to work comfortably with the AI ecosystem.
+
+Topics:
+- Variables, collections, functions and classes.
+- Modules, packages, virtual environments and pip.
+- Exceptions and file handling.
+- Type hints and basic asynchronous programming.
+- Calling APIs and processing structured data.
+Pass condition: Write small Python programs, process files and call an AI API.
+
+We will not spend months learning Python or studying every data-science library. Its purpose is to support our AI engineering journey. 
+Python 3.15.2 documentation+1
+
+
+Milestone 5 – LLM Fundamentals and AI Application Development
+First major AI milestone
+
+Goal: Understand how modern LLM-powered applications work.
+
+Topics:
+- AI, ML, deep learning and LLM fundamentals.
+- Tokens, context windows and model behaviour.
+- Prompt engineering and message roles.
+- Gemini API integration.
+- Structured outputs and schema validation.
+- Function calling and tool execution.
+- Streaming responses and multimodal inputs.
+- Token usage, latency and cost management.
+Pass condition: Build an Angular + Node.js application that accepts a user request, calls an LLM and returns validated structured output.
+
+We'll initially use Gemini, while keeping the application architecture flexible enough to change model providers. Its APIs support generation, structured outputs, function calling, embeddings and evaluation. 
+Google AI+2
+
+
+Milestone 6 – RAG and Vector Databases
+
+Goal: Make AI applications work with external and private knowledge.
+
+Topics:
+- Embeddings and semantic similarity.
+- Document loading and processing.
+- Chunking strategies.
+- Vector databases and metadata.
+- Similarity search and hybrid search.
+- Retrieval and reranking.
+- Grounded answers and citations.
+- RAG evaluation and hallucination reduction.
+Pass condition: Build a knowledge assistant that answers questions using provided documents and identifies its supporting sources.
+
+We'll choose a suitable vector storage approach when we reach this stage instead of learning multiple databases unnecessarily.
+
+Milestone 7 – Agentic AI and Tool Integration
+
+Goal: Build AI systems that can do more than return text.
+
+Topics:
+- LLM workflows versus autonomous agents.
+- Tool calling and execution loops.
+- Agent state and memory.
+- Planning and task decomposition.
+- Tool permissions and approval workflows.
+- Multi-step workflows and agent orchestration.
+- MCP – Model Context Protocol.
+- A2A – Agent2Agent protocol.
+Pass condition: Build an agent that can choose appropriate tools, execute controlled operations, handle errors and return a reliable result.
+
+We'll learn MCP practically, but treat A2A as an advanced interoperability concept until our projects actually need it. MCP's 2026 specification continues to evolve, while A2A 1.0 provides a standard for communication between independent agent systems. We should understand their purpose rather than memorize every protocol revision. 
+Model Context Protocol Blog+1
+
+
+Milestone 8 – Production AI Engineering and Capstone
+Final milestone
+
+Goal: Turn our AI prototypes into production-ready applications.
+
+Topics:
+- System design and application architecture.
+- Docker and deployment.
+- Cloud infrastructure – Google Cloud as our initial candidate.
+- CI/CD, environment variables and secret management.
+- Logging, monitoring and tracing.
+- Testing and AI evaluation.
+- Security, prompt injection and data protection.
+- Rate limits, cost controls and reliability.
+- Human approval for sensitive operations.
+Pass condition: Deploy and demonstrate our capstone application with automated tests, evaluation results, monitoring and proper security controls.
+
+Cloud Run is one possible deployment platform because it supports managed deployment of containerized applications.

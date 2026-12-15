@@ -163,8 +163,8 @@ Pattern problems ✅
 📌 new Keyword & Important Built-ins
 ✅ What new means — creating a new object/instance
 ✅ new with constructor functions — basic understanding
-✅ new with classes — basic understanding
-✅ new Date()
+✅ ne with classes — basic understanding
+✅ new Datwe()
 ✅ new Map()
 ✅ new Set()
 ✅ new String() / new Number() / new Boolean()
@@ -226,12 +226,12 @@ Pattern problems ✅
 ✅ Class methods
 
 📌 ES6+ Features
-⏳ Rest Operator
+✅ Rest Operator
 ✅ Spread Operator — object usage already completed; consolidate here
 ✅ Destructuring — object usage already completed; consolidate here
 ✅ Optional Chaining — already completed; consolidate here
-⏳ Nullish Coalescing ??
-⏳ Type Coercion, implicit conversion, explicit conversion, NaN,safe numeric validation
+✅ Nullish Coalescing ??
+✅ Type Coercion, implicit conversion, explicit conversion, NaN,safe numeric validation
 ⏳ Template Literals
 ⏳ Default Parameters
 ⏳ Enhanced Object Literals
