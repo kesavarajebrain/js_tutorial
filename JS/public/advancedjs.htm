@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./css/bootstrap.min.css" />
     <link rel="stylesheet" type="text/css" href="./css/index.css" />
-    <title>Array | Js Zero to Hero</title>
+    <title>ES Features | Js Zero to Hero</title>
   </head>
   <body>
     <button id="scrollTopBtn" title="Go to top">⬆</button>
@@ -1625,6 +1625,3508 @@ console.log(calculateSalary("2.5"));  // Validation message</code></pre>
           <li>
             <strong>Number.isSafeInteger():</strong> Checks whether an integer
             is within the safe integer range.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: JavaScript Template Literals -->
+
+      <h3>JavaScript – Template Literals</h3>
+
+      <h5>1. Traditional Way – String Concatenation</h5>
+      <p>
+        Employee information-ஐ பயன்படுத்தி ஒரு message உருவாக்க வேண்டும் என்று
+        வைத்துக்கொள்வோம். Traditional approach-ல் strings மற்றும் variables-ஐ
+        <code>+</code> operator மூலம் concatenate செய்கிறோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const name = "Raj";
+const role = "Developer";
+const experience = 8;
+
+const message = "My name is " + name +
+                ". I am a " + role +
+                " with " + experience + " years of experience.";
+
+console.log(message);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>My name is Raj. I am a Developer with 8 years of experience.</code></pre>
+      </div>
+
+      <h5>2. Modern Way – Template Literals</h5>
+      <p>
+        ES6 introduced <strong>Template Literals</strong>. Single quotes
+        (<code>''</code>) அல்லது double quotes (<code>""</code>)
+        பயன்படுத்துவதற்குப் பதிலாக backticks (<code>`</code>) பயன்படுத்துகிறோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const name = "Raj";
+const role = "Developer";
+const experience = 8;
+
+const message = `My name is ${name}. I am a ${role} with ${experience} years of experience.`;
+
+console.log(message);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>My name is Raj. I am a Developer with 8 years of experience.</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **What is ${...}?**
+
+        <code>${}</code> syntax-ஐ <strong>Interpolation</strong> என்று
+        அழைக்கிறோம். Backticks உள்ளே இதைப் பயன்படுத்தி variables அல்லது
+        expressions-ஐ நேரடியாக string-க்குள் insert செய்யலாம்.
+      </div>
+
+      <h5>3. Perform Calculations inside ${...}</h5>
+      <p>
+        Template Literals-ல் variables மட்டுமல்லாமல், JavaScript expressions
+        மற்றும் calculations-யும் நேரடியாக எழுதலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const workingDays = 29;
+const salaryPerDay = 350;
+
+const message = `Your total salary is ₹${workingDays * salaryPerDay}`;
+
+console.log(message);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Your total salary is ₹10150</code></pre>
+      </div>
+
+      <h5>4. Use Conditions inside ${...}</h5>
+      <p>
+        Ternary operator போன்ற conditional expressions-ஐயும் Template Literals
+        உள்ளே பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const experience = 8;
+
+const message = `Experience level: ${experience > 5 ? "Senior" : "Fresher"}`;
+
+console.log(message);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Experience level: Senior</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **How does it work?**
+
+        <ul class="mb-0">
+          <li><code>experience &gt; 5</code> – Condition check செய்கிறது.</li>
+          <li>
+            Condition <code>true</code> என்றால் <code>"Senior"</code> return
+            ஆகும்.
+          </li>
+          <li>
+            Condition <code>false</code> என்றால் <code>"Fresher"</code> return
+            ஆகும்.
+          </li>
+          <li>Returned value message-க்குள் insert செய்யப்படும்.</li>
+        </ul>
+      </div>
+
+      <h5>5. String Concatenation vs Template Literals</h5>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Traditional Concatenation</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const name = "Raj";
+const message = "Hello " + name + "!";</code></pre>
+            </div>
+            <small
+              >Multiple strings மற்றும் <code>+</code> operator பயன்படுத்த
+              வேண்டும்.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Template Literals</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const name = "Raj";
+const message = `Hello ${name}!`;</code></pre>
+            </div>
+            <small
+              >Variables மற்றும் expressions-ஐ நேரடியாக string-க்குள்
+              எழுதலாம்.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>6. Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Purpose</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Backticks</td>
+              <td>Template Literal உருவாக்க</td>
+              <td><code>`Hello`</code></td>
+            </tr>
+            <tr>
+              <td>Interpolation</td>
+              <td>Variables insert செய்ய</td>
+              <td><code>`Hello ${name}`</code></td>
+            </tr>
+            <tr>
+              <td>Expressions</td>
+              <td>Calculations செய்ய</td>
+              <td><code>`${29 * 350}`</code></td>
+            </tr>
+            <tr>
+              <td>Conditions</td>
+              <td>Conditional value insert செய்ய</td>
+              <td><code>${'${'}age &gt; 18 ? "Adult" : "Minor"${'}'}</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li>
+            <strong>Traditional:</strong> String concatenation using
+            <code>+</code>.
+          </li>
+          <li>
+            <strong>Template Literals:</strong> Use backticks (<code>`</code>).
+          </li>
+          <li>
+            <strong>${...}:</strong> Insert variables and evaluate JavaScript
+            expressions.
+          </li>
+          <li>
+            <strong>Use cases:</strong> Dynamic messages, calculations,
+            conditions and API-related display messages.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: JavaScript Default Parameters -->
+
+      <h3>JavaScript – Default Parameters</h3>
+
+      <h5>1. Understand the Problem</h5>
+      <p>
+        ஒரு Employee-ஐ create செய்யும் function உருவாக்குகிறோம் என்று
+        வைத்துக்கொள்வோம். User name மட்டும் அனுப்பினால் என்ன நடக்கும்?
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function createEmployee(name, role) {
+    console.log(name);
+    console.log(role);
+}
+
+createEmployee("Raj");</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj
+undefined</code></pre>
+      </div>
+
+      <p>ஏன் <code>undefined</code>?</p>
+      <p>
+        நாம் ஒரு argument மட்டும் அனுப்பியுள்ளோம். எனவே இரண்டாவது parameter
+        <code>role</code>-க்கு எந்த value-ம் கிடைக்கவில்லை. அதனால் அது
+        <code>undefined</code> ஆகிறது.
+      </p>
+
+      <p>
+        ஆனால் caller role provide செய்யவில்லை என்றால் default-ஆக
+        <code>"Developer"</code> பயன்படுத்த வேண்டும் என்று வைத்துக்கொள்வோம்.
+      </p>
+
+      <h5>2. Traditional Approach – Using if</h5>
+      <p>முன்பு இதுபோன்று condition எழுத வேண்டியிருக்கும்:</p>
+
+      <div class="code-block p-3">
+        <pre><code>function createEmployee(name, role) {
+
+    if (role === undefined) {
+        role = "Developer";
+    }
+
+    console.log(name, role);
+}
+
+createEmployee("Raj");
+
+// Output: Raj Developer</code></pre>
+      </div>
+
+      <h5>3. Modern Approach – Default Parameters</h5>
+      <p>
+        ES6 அறிமுகப்படுத்திய <strong>Default Parameters</strong> மூலம் இதை
+        எளிமையாக எழுதலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function createEmployee(name, role = "Developer") {
+    console.log(name, role);
+}
+
+createEmployee("Raj");
+
+// Output: Raj Developer</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **What does <code>role = "Developer"</code> mean?** Function
+        parameter-க்கே நேரடியாக default value assign செய்கிறோம். Caller அந்த
+        argument-ஐ omit செய்தாலோ அல்லது <code>undefined</code> அனுப்பினாலோ
+        JavaScript இந்த default value-ஐப் பயன்படுத்தும்.
+      </div>
+
+      <h5>4. What Happens with Different Arguments?</h5>
+
+      <div class="code-block p-3">
+        <pre><code>function createEmployee(name, role = "Developer") {
+    console.log(name, role);
+}
+
+createEmployee("Raj");
+createEmployee("Kumar", "Manager");
+createEmployee("John", undefined);
+createEmployee("David", null);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj Developer
+Kumar Manager
+John Developer
+David null</code></pre>
+      </div>
+
+      <h5>5. Important Rule – Default Parameters Handle undefined, Not null</h5>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Function Call</th>
+              <th>Parameter Value</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>createEmployee("Raj")</code></td>
+              <td>Omitted</td>
+              <td><code>"Developer"</code></td>
+            </tr>
+            <tr>
+              <td><code>createEmployee("Raj", undefined)</code></td>
+              <td>undefined</td>
+              <td><code>"Developer"</code></td>
+            </tr>
+            <tr>
+              <td><code>createEmployee("Raj", null)</code></td>
+              <td>null</td>
+              <td><code>null</code></td>
+            </tr>
+            <tr>
+              <td><code>createEmployee("Raj", "Manager")</code></td>
+              <td>"Manager"</td>
+              <td><code>"Manager"</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mb-2">
+        **Remember:** Default Parameters பயன்படுத்தப்படுவது argument omitted
+        அல்லது <code>undefined</code> ஆக இருக்கும்போது மட்டுமே.
+        <code>null</code> ஒரு explicitly provided value என்பதால் default apply
+        ஆகாது.
+      </div>
+
+      <h5>6. Nullish Coalescing (??) vs Default Parameters</h5>
+      <p>
+        <code>??</code> operator-ம் default value வழங்க உதவுகிறது. ஆனால் இது
+        <code>undefined</code> மற்றும் <code>null</code> ஆகிய இரண்டையும் handle
+        செய்கிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>function greet(name) {
+    name = name ?? "Guest";
+
+    console.log(name);
+}
+
+greet();
+greet(undefined);
+greet(null);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Guest
+Guest
+Guest</code></pre>
+      </div>
+
+      <h5>7. Default Parameters vs Nullish Coalescing</h5>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Default Parameters</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>function greet(name = "Guest") {
+    console.log(name);
+}
+
+greet(undefined); // Guest
+greet(null);      // null</code></pre>
+            </div>
+            <small
+              >Function parameter-ல் default value define செய்யப் பயன்படுகிறது.
+              undefined-க்கு மட்டும் fallback.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Nullish Coalescing</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>function greet(name) {
+    name = name ?? "Guest";
+    console.log(name);
+}
+
+greet(undefined); // Guest
+greet(null);      // Guest</code></pre>
+            </div>
+            <small
+              >Expression-ல் null அல்லது undefined இருந்தால் fallback
+              வழங்குகிறது.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>8. Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Default Parameter</td>
+              <td>
+                Function argument omitted அல்லது undefined என்றால் default value
+                வழங்கும்.
+              </td>
+            </tr>
+            <tr>
+              <td><code>undefined</code></td>
+              <td>Default parameter apply ஆகும்.</td>
+            </tr>
+            <tr>
+              <td><code>null</code></td>
+              <td>Default parameter apply ஆகாது.</td>
+            </tr>
+            <tr>
+              <td><code>??</code></td>
+              <td>Null அல்லது undefined என்றால் fallback value வழங்கும்.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+
+        <ul class="mb-0">
+          <li>
+            <strong>Default Parameters:</strong> Function definition-லேயே
+            default value define செய்கிறோம்.
+          </li>
+          <li>
+            <strong>Omitted / undefined:</strong> Default value
+            பயன்படுத்தப்படும்.
+          </li>
+          <li>
+            <strong>null:</strong> Explicit value என்பதால் அப்படியே இருக்கும்.
+          </li>
+          <li>
+            <strong>Nullish Coalescing (??):</strong> null மற்றும் undefined
+            இரண்டிற்கும் fallback வழங்கும்.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Enhanced Object Literals -->
+
+      <h3>JavaScript – Enhanced Object Literals</h3>
+
+      <p>
+        ES6 introduced Enhanced Object Literals to simplify object creation and
+        method definitions. There are three important features:
+      </p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>1. Property Shorthand</strong>
+            <small class="d-block"
+              >Shorter syntax for assigning variables as object
+              properties.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>2. Method Shorthand</strong>
+            <small class="d-block"
+              >Shorter syntax for defining object methods.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>3. Computed Property Names</strong>
+            <small class="d-block"
+              >Dynamically create property names using expressions.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>1. Property Shorthand</h5>
+      <p>Imagine we have these variables:</p>
+
+      <div class="code-block p-2">
+        <pre><code>const name = "Raj";
+const email = "raj@gmail.com";
+const department = "IT";</code></pre>
+      </div>
+
+      <p>We want to create an employee object.</p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Traditional Syntax</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const employee = {
+    name: name,
+    email: email,
+    department: department
+};</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>ES6 – Property Shorthand</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const employee = {
+    name,
+    email,
+    department
+};</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        JavaScript automatically understands that the variable name should be
+        used as the object property name, and its value should be assigned to
+        that property.
+      </p>
+
+      **Important doubt – Should variable name and property name be the same?**
+      ஆம்! Property shorthand பயன்படுத்தும்போது இரண்டும் ஒரே பெயராக இருக்க
+      வேண்டும்.
+
+      <div class="code-block p-3">
+        <pre><code>const dept = "IT";
+
+const employee = {
+    name: "Raj",
+    department: dept
+};
+
+console.log(employee.department);
+
+// Output: IT</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:**
+        <ul class="mb-0">
+          <li>
+            <code>{ name }</code> – Variable name மற்றும் property name இரண்டும்
+            <code>name</code>.
+          </li>
+          <li>
+            <code>{ department: dept }</code> – Property name
+            <code>department</code>; value <code>dept</code> variable-லிருந்து
+            வருகிறது.
+          </li>
+        </ul>
+      </div>
+
+      <h5>2. Method Shorthand</h5>
+      <p>
+        Object-க்குள் methods define செய்யும்போதும் ES6 shorter syntax
+        வழங்குகிறது.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Traditional Syntax</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const employee = {
+    name: "Raj",
+
+    login: function() {
+        console.log(this.name + " logged in");
+    }
+};</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>ES6 – Method Shorthand</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const employee = {
+    name: "Raj",
+
+    login() {
+        console.log(this.name + " logged in");
+    }
+};</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        <code>login: function()</code> என்பதற்குப் பதிலாக
+        <code>login()</code> என்று நேரடியாக எழுதலாம்.
+      </p>
+
+      **Using the method:**
+      <div class="code-block p-2">
+        <pre><code>employee.login();
+
+// Output: Raj logged in</code></pre>
+      </div>
+
+      <h5>3. Method Shorthand vs Arrow Function</h5>
+      <p>
+        Object property-க்கு arrow function-ஐயும் assign செய்யலாம். ஆனால் அது
+        method shorthand-க்கு சமமானது அல்ல. முக்கியமாக
+        <code>this</code> behaviour வேறுபடும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const employee = {
+    name: "Raj",
+
+    login() {
+        console.log(this.name + " logged in");
+    },
+
+    logout: () => {
+        console.log("Employee logged out");
+    }
+};
+
+employee.login();
+employee.logout();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj logged in
+Employee logged out</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important – this behaviour**
+        <ul class="mb-0">
+          <li>
+            <strong>Method shorthand:</strong> <code>this</code> method-ஐ call
+            செய்யும் object-ஐக் குறிக்கும்.
+          </li>
+          <li>
+            <strong>Arrow function:</strong> தனக்கென
+            <code>this</code> உருவாக்காது; surrounding scope-லிருந்து
+            <code>this</code>-ஐ எடுத்துக்கொள்ளும்.
+          </li>
+        </ul>
+        எனவே object method-க்குள் <code>this.name</code> போன்ற properties-ஐ
+        access செய்ய வேண்டுமானால் method shorthand பயன்படுத்துவது சிறந்தது.
+      </div>
+
+      <h5>4. Computed Property Names</h5>
+      <p>
+        சில நேரங்களில் object property name முன்கூட்டியே தெரியாது. ஒரு variable
+        அல்லது expression-ன் value-ஐ property name-ஆகப் பயன்படுத்தலாம்.
+        இதற்குத்தான் <strong>Computed Property Names</strong> பயன்படுகின்றன.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const key = "department";
+
+const employee = {
+    name: "Raj",
+    [key]: "IT"
+};
+
+console.log(employee.department);
+
+// Output: IT</code></pre>
+      </div>
+
+      **How does [key] work?** - <code>key</code> என்ற variable-ன் value:
+      <code>"department"</code>. - <code>[key]</code> என்பது variable-ன் value-ஐ
+      evaluate செய்கிறது. - அதனால் object-ல் <code>department: "IT"</code> என்ற
+      property உருவாகிறது.
+
+      <div class="note p-2 mb-2">
+        **Important:** <code>[key]</code> என்பது Template Literal interpolation
+        அல்ல. இது Computed Property Name. Square brackets உள்ளே இருக்கும்
+        expression evaluate செய்யப்பட்டு property key-ஆகப் பயன்படுத்தப்படுகிறது.
+      </div>
+
+      <h5>5. Computed Property Names with Expressions</h5>
+      <div class="code-block p-3">
+        <pre><code>const prefix = "employee";
+
+const employee = {
+    [prefix + "Name"]: "Raj",
+    [prefix + "Id"]: 101
+};
+
+console.log(employee.employeeName);
+console.log(employee.employeeId);
+
+// Raj
+// 101</code></pre>
+      </div>
+
+      <h5>6. Combined Example – All Three Features</h5>
+      <p>
+        இப்போது Property Shorthand, Method Shorthand மற்றும் Computed Property
+        Names ஆகிய மூன்றையும் ஒரே object-ல் பயன்படுத்திப் பார்ப்போம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const name = "Raj";
+const role = "Developer";
+const property = "department";
+
+const employee = {
+    // Property shorthand
+    name,
+    role,
+
+    // Computed property name
+    [property]: "IT",
+
+    // Method shorthand
+    introduce() {
+        console.log(`${this.name} is a ${this.role}`);
+    }
+};
+
+employee.introduce();
+
+console.log(employee.department);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj is a Developer
+IT</code></pre>
+      </div>
+
+      <h5>7. Three Features – Quick Comparison</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Syntax</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Property Shorthand</td>
+              <td><code>{ name }</code></td>
+              <td>
+                Variable name-ஐ property name மற்றும் value இரண்டிற்கும்
+                பயன்படுத்துகிறது.
+              </td>
+            </tr>
+            <tr>
+              <td>Method Shorthand</td>
+              <td><code>{ login() {} }</code></td>
+              <td>Shorter syntax-ல் object methods define செய்கிறது.</td>
+            </tr>
+            <tr>
+              <td>Computed Property Names</td>
+              <td><code>{ [key]: value }</code></td>
+              <td>
+                Variable அல்லது expression மூலம் dynamic property name
+                உருவாக்குகிறது.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li>
+            <strong>Property Shorthand:</strong> Same variable name →
+            <code>{ name }</code>.
+          </li>
+          <li>
+            <strong>Different names:</strong> <code>{ department: dept }</code>.
+          </li>
+          <li><strong>Method Shorthand:</strong> <code>login() {}</code>.</li>
+          <li>
+            <strong>Computed Property:</strong> <code>[key]: value</code>.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: JavaScript Modules – import and export -->
+
+      <h3>JavaScript Modules (import and export)</h3>
+
+      <h5>1. Understand the Problem</h5>
+      <p>
+        ஒரு Employee Management Application உருவாக்குகிறோம் என்று
+        வைத்துக்கொள்வோம். ஆரம்பத்தில் எல்லா JavaScript code-ஐயும் ஒரே file-ல்
+        எழுதலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>// employee.js
+
+const name = "Raj";
+const email = "raj@gmail.com";
+
+function login() {
+    console.log("Employee logged in");
+}
+
+function logout() {
+    console.log("Employee logged out");
+}</code></pre>
+      </div>
+
+      <p>
+        Application வளரும்போது hundreds of functions, classes மற்றும் variables
+        உருவாகலாம். எல்லாவற்றையும் ஒரே file-ல் வைத்திருப்பது maintain செய்வதை
+        கடினமாக்கும்.
+      </p>
+
+      <p>அதற்குப் பதிலாக code-ஐ தனித்தனி files-ஆக organize செய்யலாம்.</p>
+
+      <h5>2. Organize Code into Separate Files</h5>
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <strong>Employee Management Application</strong>
+          <div class="row g-2 mt-2">
+            <div class="col-md-4">
+              <div class="memory-cell p-2 h-100">
+                <strong>employee.js</strong>
+                <small class="d-block"
+                  >Employee data, login and logout functions.</small
+                >
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="memory-cell p-2 h-100">
+                <strong>salary.js</strong>
+                <small class="d-block">Salary calculation functions.</small>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="memory-cell p-2 h-100">
+                <strong>app.js</strong>
+                <small class="d-block"
+                  >Uses functionality from other files.</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        இப்போது ஒரு file-ல் இருக்கும் functions அல்லது classes-ஐ மற்றொரு file-ல்
+        பயன்படுத்த ஒரு mechanism தேவை. இதற்குத்தான் JavaScript Modules
+        பயன்படுகின்றன.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **What is a Module?** ஒரு JavaScript file-ஐ module-ஆகப் பயன்படுத்தலாம்.
+        அது மற்ற modules-க்கு தேவையான functionality-ஐ
+        <code>export</code> செய்யலாம்; மற்ற modules அந்த functionality-ஐ
+        <code>import</code> செய்து பயன்படுத்தலாம்.
+      </div>
+
+      <h5>3. export – Make Functionality Available</h5>
+      <p>
+        <code>employee.js</code> file-ல் இருக்கும் variables மற்றும் functions-ஐ
+        மற்ற files பயன்படுத்த அனுமதிக்க <code>export</code> keyword
+        பயன்படுத்துகிறோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>// employee.js
+
+export const employeeName = "Raj";
+
+export function login() {
+    console.log("Employee logged in");
+}
+
+export function logout() {
+    console.log("Employee logged out");
+}</code></pre>
+      </div>
+
+      <p>
+        இங்கே <code>export</code> keyword மூலம் <code>employeeName</code>,
+        <code>login()</code> மற்றும் <code>logout()</code> ஆகியவற்றை மற்ற
+        modules import செய்ய அனுமதிக்கிறோம்.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **Important:** ஒரு variable அல்லது function-ஐ export செய்யவில்லை
+        என்றால், மற்ற module அதை நேரடியாக named import செய்ய முடியாது. அந்த
+        declaration அதன் சொந்த module-க்குள் மட்டுமே accessible.
+      </div>
+
+      <h5>4. import – Reuse Functionality from Another File</h5>
+      <p>
+        இப்போது <code>app.js</code> என்ற file உருவாக்கி,
+        <code>employee.js</code>-ல் export செய்த functionality-ஐ import
+        செய்வோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>// app.js
+
+import {
+    employeeName,
+    login,
+    logout
+} from "./employee.js";
+
+console.log(employeeName);
+
+login();
+logout();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj
+Employee logged in
+Employee logged out</code></pre>
+      </div>
+
+      <h5>5. Understand the import Syntax</h5>
+      <div class="code-block p-2">
+        <pre><code>import {
+    employeeName,
+    login,
+    logout
+} from "./employee.js";</code></pre>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>import</code></td>
+              <td>Another module-லிருந்து functionality-ஐ பெறுகிறது.</td>
+            </tr>
+            <tr>
+              <td><code>{ employeeName, login, logout }</code></td>
+              <td>Import செய்ய வேண்டிய named exports.</td>
+            </tr>
+            <tr>
+              <td><code>from</code></td>
+              <td>
+                எந்த module-லிருந்து import செய்ய வேண்டும் என்பதைக்
+                குறிப்பிடுகிறது.
+              </td>
+            </tr>
+            <tr>
+              <td><code>"./employee.js"</code></td>
+              <td>Source file-ன் relative path.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>6. Practical Example – Exporting and Importing Classes</h5>
+      <p>
+        Functions மற்றும் variables மட்டுமல்லாமல், JavaScript classes-ஐயும்
+        export மற்றும் import செய்யலாம்.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            **employee.js – Export Class**
+            <div class="code-block p-2 mt-1">
+              <pre><code>export class Employee {
+
+    constructor(name) {
+        this.name = name;
+    }
+
+    login() {
+        console.log(`${this.name} logged in`);
+    }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            **app.js – Import Class**
+            <div class="code-block p-2 mt-1">
+              <pre><code>import { Employee } from "./employee.js";
+
+const emp1 = new Employee("Raj");
+
+emp1.login();</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Raj logged in</code></pre>
+      </div>
+
+      <h5>7. How to Use JavaScript Modules in HTML?</h5>
+      <p>
+        Browser-ல் ES Modules பயன்படுத்தும்போது <code>script</code> tag-ல்
+        <code>type="module"</code> குறிப்பிட வேண்டும்.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>&lt;script type="module" src="./app.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:**
+        <ul class="mb-0">
+          <li>
+            <code>import</code> மற்றும் <code>export</code> பயன்படுத்தும் files
+            ES Modules ஆகச் செயல்பட வேண்டும்.
+          </li>
+          <li>
+            Relative import path-ல் <code>./</code> என்பது current folder-ஐக்
+            குறிக்கிறது.
+          </li>
+          <li>
+            Browser-ல் modules-ஐ test செய்ய development server பயன்படுத்துவது
+            நல்லது; file-ஐ நேரடியாக <code>file://</code> மூலம் திறக்க வேண்டாம்.
+          </li>
+        </ul>
+      </div>
+
+      <h5>8. Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Purpose</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Module</td>
+              <td>JavaScript code-ஐ தனித்தனி files-ஆக organize செய்கிறது.</td>
+              <td><code>employee.js</code></td>
+            </tr>
+            <tr>
+              <td>export</td>
+              <td>Other modules பயன்படுத்த functionality-ஐ வெளியிடுகிறது.</td>
+              <td><code>export function login() {}</code></td>
+            </tr>
+            <tr>
+              <td>import</td>
+              <td>Another module-ல் இருந்து functionality-ஐப் பெறுகிறது.</td>
+              <td><code>import { login } from "./employee.js"</code></td>
+            </tr>
+            <tr>
+              <td>Class Export</td>
+              <td>Class-ஐ மற்ற modules-ல் பயன்படுத்த அனுமதிக்கிறது.</td>
+              <td><code>export class Employee {}</code></td>
+            </tr>
+            <tr>
+              <td>Module Script</td>
+              <td>Browser-ல் JavaScript module-ஐ load செய்கிறது.</td>
+              <td><code>type="module"</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+
+        <ul class="mb-0">
+          <li>
+            <strong>export:</strong> Make functionality available to other
+            modules.
+          </li>
+          <li>
+            <strong>import:</strong> Reuse exported functionality from another
+            module.
+          </li>
+          <li>
+            <strong>Modules:</strong> Organize large applications into separate,
+            maintainable files.
+          </li>
+          <li>
+            <strong>Classes:</strong> Variables, functions மற்றும் classes
+            அனைத்தையும் export/import செய்யலாம்.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Named Exports vs Default Exports -->
+
+      <h3>JavaScript Modules – Named Exports vs Default Exports</h3>
+
+      <p>
+        JavaScript Modules-ல் functionality-ஐ மற்ற files-க்கு export செய்ய
+        இரண்டு முக்கியமான வழிகள் உள்ளன:
+      </p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>1. Named Exports</strong>
+            <small class="d-block"
+              >Export செய்யும்போது குறிப்பிட்ட பெயர்களைப் பயன்படுத்துகிறோம்.
+              Import செய்யும்போது அந்தப் பெயர்களை match செய்ய வேண்டும்.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>2. Default Export</strong>
+            <small class="d-block"
+              >ஒரு module-ன் primary functionality-ஐ default-ஆக export
+              செய்யலாம். Import செய்யும்போது local name-ஐ நாமே தேர்வு
+              செய்யலாம்.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>1. Named Exports</h5>
+      <p>
+        Named Export என்றால் நாம் export செய்யும் functionality-ஐ அதன் பெயருடன்
+        வெளியிடுவது.
+      </p>
+
+      **math.js – Exporting Functions and Variables**
+
+      <div class="code-block p-3">
+        <pre><code>export function add(a, b) {
+    return a + b;
+}
+
+export function subtract(a, b) {
+    return a - b;
+}
+
+export const PI = 3.14;</code></pre>
+      </div>
+
+      **app.js – Importing Named Exports**
+
+      <div class="code-block p-3">
+        <pre><code>import { add, subtract, PI } from "./math.js";
+
+console.log(add(10, 20));       // 30
+console.log(subtract(20, 10));  // 10
+console.log(PI);                // 3.14</code></pre>
+      </div>
+
+      <p>
+        இங்கே curly braces <code>{ }</code> பயன்படுத்துகிறோம். ஏனென்றால் இவை
+        Named Exports.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **Important Rule:**
+        <ul class="mb-0">
+          <li>Import செய்யும் names, exported names-உடன் match ஆக வேண்டும்.</li>
+          <li>ஆனால் alias பயன்படுத்தி local name-ஐ மாற்றிக்கொள்ளலாம்.</li>
+        </ul>
+      </div>
+
+      <h5>2. Named Export – Using Aliases</h5>
+      <p>
+        Export செய்யப்பட்ட பெயரை மாற்றாமல், import செய்யும்போது வேறு local name
+        பயன்படுத்த <code>as</code> keyword உதவுகிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>import { add as calculateSum } from "./math.js";
+
+console.log(calculateSum(10, 20));
+
+// Output: 30</code></pre>
+      </div>
+
+      <p>
+        இங்கே module-ல் function பெயர் <code>add</code>. ஆனால் நம்முடைய
+        <code>app.js</code>-ல் அதை <code>calculateSum</code> என்ற பெயரில்
+        பயன்படுத்துகிறோம்.
+      </p>
+
+      <h5>3. Default Exports</h5>
+      <p>
+        ஒரு file-ல் ஒரு primary functionality மட்டும் முக்கியமாக இருந்தால்,
+        <code>export default</code> பயன்படுத்தலாம்.
+      </p>
+
+      **calculator.js – Default Export**
+
+      <div class="code-block p-3">
+        <pre><code>export default function multiply(a, b) {
+    return a * b;
+}</code></pre>
+      </div>
+
+      **app.js – Import Default Export**
+
+      <div class="code-block p-3">
+        <pre><code>import multiply from "./calculator.js";
+
+console.log(multiply(10, 20));
+
+// Output: 200</code></pre>
+      </div>
+
+      <p>
+        கவனியுங்கள்: இங்கே curly braces பயன்படுத்தவில்லை. Default Export-ஐ
+        import செய்யும்போது braces தேவையில்லை.
+      </p>
+
+      <h5>4. Can We Change the Imported Name?</h5>
+      <p>
+        ஆம்! Default Export-க்கு import செய்யும் local name-ஐ நாமே தேர்வு
+        செய்யலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>import calculateProduct from "./calculator.js";
+
+console.log(calculateProduct(10, 20));
+
+// Output: 200</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Why is this possible?** Default Export-க்கு import செய்யும்போது
+        original function name-ஐ match செய்ய வேண்டிய அவசியமில்லை. அதற்குப்
+        பதிலாக எந்த valid local name-ஐயும் பயன்படுத்தலாம்.
+      </div>
+
+      <h5>5. Named Export vs Default Export</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Named Export</th>
+              <th>Default Export</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>export function add() {}</code></td>
+              <td><code>export default function multiply() {}</code></td>
+            </tr>
+            <tr>
+              <td>Import செய்ய curly braces தேவை.</td>
+              <td>Curly braces தேவையில்லை.</td>
+            </tr>
+            <tr>
+              <td>
+                Export செய்யப்பட்ட பெயரை match செய்ய வேண்டும் அல்லது alias
+                பயன்படுத்த வேண்டும்.
+              </td>
+              <td>Local import name-ஐ நாமே தேர்வு செய்யலாம்.</td>
+            </tr>
+            <tr>
+              <td>ஒரு module-ல் பல Named Exports இருக்கலாம்.</td>
+              <td>ஒரு module-ல் ஒரு Default Export மட்டுமே இருக்க முடியும்.</td>
+            </tr>
+            <tr>
+              <td><code>import { add } from "./math.js";</code></td>
+              <td><code>import multiply from "./calculator.js";</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>6. Can We Use Both in the Same File?</h5>
+      <p>
+        ஆம்! Real-world applications-ல் Named Exports மற்றும் Default Export
+        இரண்டையும் ஒரே module-ல் பயன்படுத்தலாம்.
+      </p>
+
+      **employee.js – Exporting Both**
+
+      <div class="code-block p-3">
+        <pre><code>export const companyName = "ABC Technologies";
+
+export function login() {
+    console.log("Employee logged in");
+}
+
+export default class Employee {
+    constructor(name) {
+        this.name = name;
+    }
+}</code></pre>
+      </div>
+
+      **app.js – Importing Both**
+
+      <div class="code-block p-3">
+        <pre><code>import Employee, {
+    companyName,
+    login
+} from "./employee.js";
+
+const emp1 = new Employee("Raj");
+
+console.log(companyName);
+
+login();
+
+console.log(emp1.name);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>ABC Technologies
+Employee logged in
+Raj</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Understand the Import Syntax:**
+        <ul class="mb-0">
+          <li><code>Employee</code> – Default Export.</li>
+          <li><code>companyName</code> – Named Export.</li>
+          <li><code>login</code> – Named Export.</li>
+          <li>
+            Default import முதலில் எழுதப்படுகிறது; Named Imports curly
+            braces-க்குள் வருகின்றன.
+          </li>
+        </ul>
+      </div>
+
+      <h5>7. Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Export</th>
+              <th>Import</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Named Export</td>
+              <td><code>export const PI = 3.14;</code></td>
+              <td><code>import { PI } from "./math.js";</code></td>
+            </tr>
+            <tr>
+              <td>Named Alias</td>
+              <td><code>export function add() {}</code></td>
+              <td><code>import { add as sum } from "./math.js";</code></td>
+            </tr>
+            <tr>
+              <td>Default Export</td>
+              <td><code>export default class Employee {}</code></td>
+              <td><code>import Employee from "./employee.js";</code></td>
+            </tr>
+            <tr>
+              <td>Both Together</td>
+              <td>Default + Named Exports</td>
+              <td>
+                <code>import Employee, { login } from "./employee.js";</code>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li>
+            <strong>Named Export:</strong> Multiple functionalities; import
+            using matching names and curly braces.
+          </li>
+          <li>
+            <strong>Default Export:</strong> One primary export; import without
+            curly braces using any local name.
+          </li>
+          <li>
+            <strong>Alias:</strong> Use <code>as</code> to give a Named Export a
+            different local name.
+          </li>
+          <li>
+            <strong>Combined:</strong> A module can contain one Default Export
+            along with multiple Named Exports.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Modern JavaScript Array Methods (ES2016 – ES2023) -->
+
+      <h3>Modern JavaScript Array Methods (ES2016 – ES2023)</h3>
+
+      <p>
+        Let's explore useful modern Array methods introduced in newer ECMAScript
+        versions.
+      </p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-3">
+          <div class="example-box p-2 h-100">
+            <strong>includes()</strong>
+            <small class="d-block"
+              >ES2016 – Check whether a value exists.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="example-box p-2 h-100">
+            <strong>flat() / flatMap()</strong>
+            <small class="d-block">ES2019 – Flatten nested arrays.</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="example-box p-2 h-100">
+            <strong>at()</strong>
+            <small class="d-block"
+              >ES2022 – Access elements using negative indexes.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="example-box p-2 h-100">
+            <strong
+              >toSorted() / toReversed() / toSpliced() / findLast()</strong
+            >
+            <small class="d-block"
+              >ES2023 – Modern non-mutating and reverse-search methods.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>1. Array.includes() – Check Whether an Element Exists</h5>
+      <p>
+        Earlier, we commonly used <code>indexOf()</code> to check whether an
+        array contains a particular value.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const skills = ["Angular", "React", "Node.js"];
+
+console.log(skills.indexOf("React") !== -1);
+
+// Output: true</code></pre>
+      </div>
+
+      <p>
+        ES2016 introduced <code>includes()</code>, which makes this simpler.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>console.log(skills.includes("React"));   // true
+console.log(skills.includes("Python"));  // false
+
+// Case-sensitive comparison
+console.log(skills.includes("angular")); // false</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:**
+        <ul class="mb-0">
+          <li>
+            <code>includes()</code> returns <code>true</code> or
+            <code>false</code>.
+          </li>
+          <li><code>indexOf()</code> returns the index or <code>-1</code>.</li>
+          <li>String comparison is case-sensitive.</li>
+          <li>Neither method modifies the original array.</li>
+        </ul>
+      </div>
+
+      <h5>2. Array.flat() – Flatten Nested Arrays</h5>
+      <p>
+        ஒரு API employee skills-ஐ category அடிப்படையில் nested arrays-ஆக return
+        செய்கிறது என்று வைத்துக்கொள்வோம். நமக்கு எல்லா skills-ம் ஒரே flat
+        array-ல் தேவை.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const skills = [
+    ["Angular", "React"],
+    ["Node.js", "Express"],
+    ["MongoDB", "SQL"]
+];</code></pre>
+      </div>
+
+      <p>இதனை flatten செய்ய <code>flat()</code> பயன்படுத்தலாம்.</p>
+
+      <div class="code-block p-3">
+        <pre><code>const allSkills = skills.flat();
+
+console.log(allSkills);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>[
+    "Angular",
+    "React",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "SQL"
+]</code></pre>
+      </div>
+
+      <p>
+        <code>flat()</code> nested arrays-ஐ flatten செய்து புதிய array-ஐ return
+        செய்கிறது. Original array modify ஆகாது.
+      </p>
+
+      <h5>3. What If Multiple Nesting Levels Exist?</h5>
+      <div class="code-block p-3">
+        <pre><code>const numbers = [1, 2, [3, 4, [5, 6]]];
+
+console.log(numbers.flat());</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>[1, 2, 3, 4, [5, 6]]</code></pre>
+      </div>
+
+      <p>
+        Inner-most array இன்னும் nested-ஆகவே இருக்கிறது. ஏனென்றால்
+        <code>flat()</code> default-ஆக ஒரு level மட்டும் flatten செய்கிறது.
+      </p>
+
+      **Flatten multiple levels:**
+      <div class="code-block p-2">
+        <pre><code>console.log(numbers.flat(2));
+// [1, 2, 3, 4, 5, 6]
+
+console.log(numbers.flat(Infinity));
+// [1, 2, 3, 4, 5, 6]</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:**
+        <ul class="mb-0">
+          <li><code>flat()</code> → Default depth is 1.</li>
+          <li><code>flat(2)</code> → Two levels flatten செய்யும்.</li>
+          <li>
+            <code>flat(Infinity)</code> → எல்லா nesting levels-ஐயும் flatten
+            செய்யும்.
+          </li>
+        </ul>
+      </div>
+
+      <h5>4. Array.flatMap() – Map First, Then Flatten</h5>
+      <p>
+        ஒவ்வொரு employee-க்கும் தனித்தனியாக skills இருக்கின்றன. எல்லா
+        employees-ன் skills-ஐயும் ஒரே array-ஆகப் பெற வேண்டும்.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const employees = [
+    { name: "Raj", skills: ["Angular", "React"] },
+    { name: "Kumar", skills: ["Node.js", "Express"] },
+    { name: "John", skills: ["MongoDB"] }
+];</code></pre>
+      </div>
+
+      **Traditional Approach – map() + flat()**
+      <div class="code-block p-3">
+        <pre><code>const allSkills = employees
+    .map(employee => employee.skills)
+    .flat();
+
+console.log(allSkills);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>[
+    "Angular",
+    "React",
+    "Node.js",
+    "Express",
+    "MongoDB"
+]</code></pre>
+      </div>
+
+      **Modern Approach – flatMap()**
+
+      <div class="code-block p-3">
+        <pre><code>const allSkills = employees.flatMap(
+    employee => employee.skills
+);
+
+console.log(allSkills);</code></pre>
+      </div>
+
+      **Same Output!**
+
+      <div class="note p-2 mb-2">
+        **How does flatMap() work?**
+        <ol class="mb-0">
+          <li>
+            <code>map()</code> போல ஒவ்வொரு employee-க்கும் callback execute
+            ஆகும்.
+          </li>
+          <li>Callback return செய்யும் array-ஐ ஒரு level flatten செய்கிறது.</li>
+          <li>ஒரே flat array-ஐ return செய்கிறது.</li>
+        </ol>
+        <strong>Important:</strong> <code>flatMap()</code> ஒரு level மட்டுமே
+        flatten செய்யும். இதற்கு custom depth argument கிடையாது.
+      </div>
+
+      <h5>5. Array.at() – Access Elements Using Negative Index</h5>
+      <p>
+        ஒரு employee array-ல் கடைசி employee-ஐ access செய்ய traditional
+        approach:
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const employees = ["Raj", "Kumar", "John", "David"];
+
+console.log(employees[employees.length - 1]);
+
+// Output: David</code></pre>
+      </div>
+
+      **Modern Approach – at():**
+      <div class="code-block p-3">
+        <pre><code>console.log(employees.at(-1));
+
+// Output: David</code></pre>
+      </div>
+
+      **Different Examples:**
+      <div class="code-block p-3">
+        <pre><code>console.log(employees.at(0));  // Raj
+console.log(employees.at(1));  // Kumar
+console.log(employees.at(-1)); // David
+console.log(employees.at(-2)); // John
+console.log(employees.at(-3)); // Kumar
+console.log(employees.at(10)); // undefined</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important:**
+        <ul class="mb-0">
+          <li>Positive index → Beginning-லிருந்து count செய்கிறது.</li>
+          <li>Negative index → End-லிருந்து count செய்கிறது.</li>
+          <li>Invalid index → <code>undefined</code> return செய்கிறது.</li>
+          <li>
+            <code>at()</code> original array-ஐ modify செய்யாது; element-ஐ
+            மட்டும் retrieve செய்கிறது.
+          </li>
+        </ul>
+      </div>
+
+      <h5>6. Non-mutating Array Methods (ES2023)</h5>
+      <p>
+        Earlier, <code>sort()</code>, <code>reverse()</code> மற்றும்
+        <code>splice()</code> போன்ற methods original array-ஐ modify செய்தன.
+        ES2023 புதிய non-mutating alternatives-ஐ அறிமுகப்படுத்தியது.
+      </p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>toSorted()</strong>
+            <small class="d-block"
+              >Sort without modifying the original array.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>toReversed()</strong>
+            <small class="d-block"
+              >Reverse without modifying the original array.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>toSpliced()</strong>
+            <small class="d-block"
+              >Add, remove or replace without modifying the original
+              array.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>7. toSorted() – Sort Without Modifying Original</h5>
+      <p>
+        API-யிலிருந்து employee salaries கிடைக்கின்றன என்று வைத்துக்கொள்வோம்.
+        Ascending order-ல் sort செய்ய வேண்டும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const salaries = [50000, 30000, 70000, 40000];
+
+const sortedSalaries = salaries.toSorted((a, b) => a - b);
+
+console.log(sortedSalaries);
+// [30000, 40000, 50000, 70000]
+
+console.log(salaries);
+// [50000, 30000, 70000, 40000]</code></pre>
+      </div>
+
+      <p>கவனியுங்கள்:</p>
+      <ul>
+        <li><code>toSorted()</code> புதிய sorted array-ஐ return செய்கிறது.</li>
+        <li>Original <code>salaries</code> array மாறாமல் இருக்கிறது.</li>
+      </ul>
+
+      **Compare with traditional sort():**
+      <div class="code-block p-3">
+        <pre><code>const salaries = [50000, 30000, 70000, 40000];
+
+const sorted = salaries.sort((a, b) => a - b);
+
+console.log(salaries);
+// [30000, 40000, 50000, 70000]</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        <strong>Difference:</strong> <code>sort()</code> original array-ஐ modify
+        செய்கிறது. <code>toSorted()</code> புதிய sorted array-ஐ return
+        செய்கிறது.
+      </div>
+
+      <h5>8. toReversed() – Reverse Without Modifying Original</h5>
+
+      **Traditional Approach – reverse():**
+      <div class="code-block p-2">
+        <pre><code>const employees = ["Raj", "Kumar", "John"];
+
+const reversed = employees.reverse();
+
+console.log(employees);
+// ["John", "Kumar", "Raj"]</code></pre>
+      </div>
+
+      <p><code>reverse()</code> original array-ஐ மாற்றிவிடுகிறது.</p>
+
+      **Modern Approach – toReversed():**
+      <div class="code-block p-3">
+        <pre><code>const employees = ["Raj", "Kumar", "John"];
+
+const reversed = employees.toReversed();
+
+console.log(reversed);
+// ["John", "Kumar", "Raj"]
+
+console.log(employees);
+// ["Raj", "Kumar", "John"]</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:** <code>toReversed()</code> புதிய reversed array-ஐ
+        உருவாக்குகிறது. Original array unchanged.
+      </div>
+
+      <h5>
+        9. toSpliced() – Add, Remove or Replace Without Modifying Original
+      </h5>
+      <p>
+        ஒரு skills array-ல் React-க்குப் பதிலாக Vue சேர்க்க வேண்டும் என்று
+        வைத்துக்கொள்வோம்.
+      </p>
+
+      **Traditional Approach – splice():**
+      <div class="code-block p-2">
+        <pre><code>const skills = ["Angular", "React", "Node.js", "MongoDB"];
+
+skills.splice(1, 1, "Vue");
+
+console.log(skills);
+// ["Angular", "Vue", "Node.js", "MongoDB"]</code></pre>
+      </div>
+
+      <p><code>splice()</code> original array-ஐ modify செய்கிறது.</p>
+
+      **Modern Approach – toSpliced():**
+      <div class="code-block p-3">
+        <pre><code>const skills = ["Angular", "React", "Node.js", "MongoDB"];
+
+const updatedSkills = skills.toSpliced(1, 1, "Vue");
+
+console.log(updatedSkills);
+// ["Angular", "Vue", "Node.js", "MongoDB"]
+
+console.log(skills);
+// ["Angular", "React", "Node.js", "MongoDB"]</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Remember:** <code>toSpliced()</code> கூட <code>splice()</code> போலவே
+        remove, add, replace operations செய்யும். ஆனால் original array-ஐ
+        மாற்றாமல் புதிய array-ஐ return செய்கிறது.
+      </div>
+
+      <h5>10. Old vs Modern Non-mutating Methods</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Old Method – Mutates Original</th>
+              <th>Modern Method – Preserves Original</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sort()</code></td>
+              <td><code>toSorted()</code></td>
+              <td>Sort</td>
+            </tr>
+            <tr>
+              <td><code>reverse()</code></td>
+              <td><code>toReversed()</code></td>
+              <td>Reverse</td>
+            </tr>
+            <tr>
+              <td><code>splice()</code></td>
+              <td><code>toSpliced()</code></td>
+              <td>Add / Remove / Replace</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>11. findLast() – Find the Last Matching Element</h5>
+      <p>
+        நாம் ஏற்கனவே <code>find()</code> மற்றும்
+        <code>findIndex()</code> கற்றிருக்கிறோம். இவை array-ன்
+        beginning-லிருந்து search செய்கின்றன.
+      </p>
+
+      <p>
+        இப்போது கடைசியிலிருந்து search செய்து, last matching element-ஐக்
+        கண்டுபிடிக்க
+        <code>findLast()</code> பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const employees = [
+    { name: "Raj", department: "IT" },
+    { name: "Kumar", department: "HR" },
+    { name: "John", department: "IT" },
+    { name: "David", department: "IT" }
+];</code></pre>
+      </div>
+
+      **Using find():**
+      <div class="code-block p-3">
+        <pre><code>const result = employees.find(
+    employee => employee.department === "IT"
+);
+
+console.log(result);
+
+// { name: "Raj", department: "IT" }</code></pre>
+      </div>
+
+      <p>
+        ஏன் Raj? ஏனென்றால் <code>find()</code> beginning-லிருந்து search செய்து
+        முதல் matching employee-ஐ return செய்கிறது.
+      </p>
+
+      **Using findLast():**
+      <div class="code-block p-3">
+        <pre><code>const result = employees.findLast(
+    employee => employee.department === "IT"
+);
+
+console.log(result);
+
+// { name: "David", department: "IT" }</code></pre>
+      </div>
+
+      <p>
+        ஏன் David? ஏனென்றால் <code>findLast()</code> array-ன் end-லிருந்து
+        reverse direction-ல் search செய்து கடைசி matching employee-ஐ return
+        செய்கிறது.
+      </p>
+
+      <h5>12. findLastIndex() – Find the Index of the Last Match</h5>
+      <p>
+        இப்போது employee object தேவையில்லை; கடைசியாக match ஆன employee-ன் array
+        index மட்டும் தேவை என்று வைத்துக்கொள்வோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const result = employees.findLastIndex(
+    employee => employee.department === "IT"
+);
+
+console.log(result);
+
+// Output: 3</code></pre>
+      </div>
+
+      <p>
+        ஏன் <code>3</code>? ஏனென்றால் David index <code>3</code>-ல் இருக்கிறார்.
+      </p>
+
+      <h5>13. find() vs findLast() vs findIndex() vs findLastIndex()</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Search Direction</th>
+              <th>Returns</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>find()</code></td>
+              <td>Beginning → End</td>
+              <td>First matching element</td>
+            </tr>
+            <tr>
+              <td><code>findLast()</code></td>
+              <td>End → Beginning</td>
+              <td>Last matching element</td>
+            </tr>
+            <tr>
+              <td><code>findIndex()</code></td>
+              <td>Beginning → End</td>
+              <td>Index of first match</td>
+            </tr>
+            <tr>
+              <td><code>findLastIndex()</code></td>
+              <td>End → Beginning</td>
+              <td>Index of last match</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **When no matching element exists:**
+        <ul class="mb-0">
+          <li>
+            <code>find()</code> and <code>findLast()</code> return
+            <code>undefined</code>.
+          </li>
+          <li>
+            <code>findIndex()</code> and <code>findLastIndex()</code> return
+            <code>-1</code>.
+          </li>
+        </ul>
+      </div>
+
+      <h5>14. Complete Modern Array Methods – Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Introduced</th>
+              <th>Purpose</th>
+              <th>Mutates Original?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>includes()</code></td>
+              <td>ES2016</td>
+              <td>Check whether a value exists.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>flat()</code></td>
+              <td>ES2019</td>
+              <td>Flatten nested arrays.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>flatMap()</code></td>
+              <td>ES2019</td>
+              <td>Map and flatten one level.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>at()</code></td>
+              <td>ES2022</td>
+              <td>Access positive / negative indexes.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>toSorted()</code></td>
+              <td>ES2023</td>
+              <td>Return a sorted copy.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>toReversed()</code></td>
+              <td>ES2023</td>
+              <td>Return a reversed copy.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>toSpliced()</code></td>
+              <td>ES2023</td>
+              <td>Return a copy with changes.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>findLast()</code></td>
+              <td>ES2023</td>
+              <td>Find the last matching element.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>findLastIndex()</code></td>
+              <td>ES2023</td>
+              <td>Find the last matching index.</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li><strong>includes():</strong> Check if a value exists.</li>
+          <li><strong>flat():</strong> Flatten nested arrays.</li>
+          <li><strong>flatMap():</strong> Map first, flatten one level.</li>
+          <li>
+            <strong>at():</strong> Access elements using negative indexes.
+          </li>
+          <li><strong>toSorted():</strong> Sort without modifying original.</li>
+          <li>
+            <strong>toReversed():</strong> Reverse without modifying original.
+          </li>
+          <li>
+            <strong>toSpliced():</strong> Add, remove or replace without
+            modifying original.
+          </li>
+          <li><strong>findLast():</strong> Find the last matching element.</li>
+          <li>
+            <strong>findLastIndex():</strong> Find the index of the last
+            matching element.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Modern JavaScript Features – ES2021 to ES2025 -->
+
+      <h3>Modern JavaScript Features (ES2021 – ES2025)</h3>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>ES2021</strong>
+            <small class="d-block"
+              >String.replaceAll() and Logical Assignment Operators.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>ES2024</strong>
+            <small class="d-block">Object.groupBy() and Map.groupBy().</small>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>ES2025</strong>
+            <small class="d-block">Modern Set Composition Methods.</small>
+          </div>
+        </div>
+      </div>
+
+      <h5>1. Object.groupBy() – Group Objects by a Property (ES2024)</h5>
+
+      <p>
+        Imagine an API returns employee records. We want to group employees
+        based on their department.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const employees = [
+    { name: "Raj", department: "IT" },
+    { name: "Kumar", department: "HR" },
+    { name: "John", department: "IT" },
+    { name: "David", department: "HR" },
+    { name: "Sam", department: "IT" }
+];</code></pre>
+      </div>
+
+      <p>
+        Earlier, we might write loops and manually create an object. ES2024
+        introduced <code>Object.groupBy()</code> to simplify this.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const groupedEmployees = Object.groupBy(
+    employees,
+    employee => employee.department
+);
+
+console.log(groupedEmployees);</code></pre>
+      </div>
+
+      **Output – Conceptually:**
+      <div class="code-block p-2">
+        <pre><code>{
+    IT: [
+        { name: "Raj", department: "IT" },
+        { name: "John", department: "IT" },
+        { name: "Sam", department: "IT" }
+    ],
+
+    HR: [
+        { name: "Kumar", department: "HR" },
+        { name: "David", department: "HR" }
+    ]
+}</code></pre>
+      </div>
+
+      **How does this work?**
+
+      <div class="note p-2 mb-2">
+        <code>employee => employee.department</code> என்பது grouping callback.
+
+        <ul class="mb-0">
+          <li>IT employees → IT group.</li>
+          <li>HR employees → HR group.</li>
+          <li>
+            Callback return செய்யும் department value group name-ஆகப்
+            பயன்படுகிறது.
+          </li>
+        </ul>
+      </div>
+
+      <h5>2. Map.groupBy() – Group Using Map (ES2024)</h5>
+
+      <p>
+        அதே employee records-ஐ <code>Map.groupBy()</code> மூலமாகவும் group
+        செய்யலாம். ஆனால் இங்கு result ஒரு Map object-ஆகக் கிடைக்கும்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const grouped = Map.groupBy(
+    employees,
+    employee => employee.department
+);
+
+console.log(grouped.get("IT"));
+
+console.log(grouped.get("HR"));</code></pre>
+      </div>
+
+      **IT Output:**
+      <div class="code-block p-2">
+        <pre><code>[
+    { name: "Raj", department: "IT" },
+    { name: "John", department: "IT" },
+    { name: "Sam", department: "IT" }
+]</code></pre>
+      </div>
+
+      **HR Output:**
+      <div class="code-block p-2">
+        <pre><code>[
+    { name: "Kumar", department: "HR" },
+    { name: "David", department: "HR" }
+]</code></pre>
+      </div>
+
+      <h5>3. Object.groupBy() vs Map.groupBy()</h5>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Object.groupBy()</th>
+              <th>Map.groupBy()</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Returns an Object.</td>
+              <td>Returns a Map.</td>
+            </tr>
+            <tr>
+              <td>Access using property notation.</td>
+              <td>Access using <code>.get()</code>.</td>
+            </tr>
+            <tr>
+              <td><code>groupedEmployees.IT</code></td>
+              <td><code>grouped.get("IT")</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>4. Modern Set Operations (ES2025)</h5>
+
+      <p>
+        JavaScript Sets provide built-in methods to combine two Sets, find
+        common values and identify differences between them.
+      </p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>union()</strong>
+            <small class="d-block"
+              >Combine all unique values from two Sets.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>intersection()</strong>
+            <small class="d-block">Find common values in both Sets.</small>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>difference()</strong>
+            <small class="d-block"
+              >Find values in the first Set but not in the second.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>symmetricDifference()</strong>
+            <small class="d-block"
+              >Find values that exist in either Set, but not both.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <p>Let's create two Sets representing frontend and backend skills.</p>
+
+      <div class="code-block p-3">
+        <pre><code>const frontendTeam = new Set([
+    "Angular",
+    "React",
+    "TypeScript"
+]);
+
+const backendTeam = new Set([
+    "Node.js",
+    "TypeScript",
+    "PostgreSQL"
+]);</code></pre>
+      </div>
+
+      <h5>5. union() – Combine Two Sets</h5>
+
+      <div class="code-block p-2">
+        <pre><code>const allSkills = frontendTeam.union(backendTeam);
+
+console.log(allSkills);
+
+// Set(5) {
+//   'Angular', 'React', 'TypeScript',
+//   'Node.js', 'PostgreSQL'
+// }</code></pre>
+      </div>
+
+      <p>
+        இரண்டு Sets-ல் இருக்கும் அனைத்து unique values-ம் புதிய Set-ல்
+        கிடைக்கும். Common values duplicate ஆகாது.
+      </p>
+
+      <h5>6. intersection() – Find Common Values</h5>
+
+      <div class="code-block p-2">
+        <pre><code>const commonSkills = frontendTeam.intersection(backendTeam);
+
+console.log(commonSkills);
+
+// Set(1) { 'TypeScript' }</code></pre>
+      </div>
+
+      <p>
+        இங்கே இரண்டு teams-க்கும் பொதுவாக இருக்கும் skill மட்டும் கிடைக்கிறது.
+      </p>
+
+      <h5>7. difference() – Find Different Values</h5>
+
+      <p>
+        First Set-ல் இருக்கும், Second Set-ல் இல்லாத values-ஐ
+        <code>difference()</code> return செய்கிறது.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Frontend → Backend</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const result =
+    frontendTeam.difference(backendTeam);
+
+console.log(result);
+
+// Set(2) { 'Angular', 'React' }</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Backend → Frontend</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>const result =
+    backendTeam.difference(frontendTeam);
+
+console.log(result);
+
+// Set(2) { 'Node.js', 'PostgreSQL' }</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important:** <code>A.difference(B)</code> மற்றும்
+        <code>B.difference(A)</code> ஒரே result கொடுக்காது. எந்த Set-ல் இருந்து
+        compare செய்கிறோம் என்பது முக்கியம்.
+      </div>
+
+      <h5>8. symmetricDifference() – Find Non-common Values</h5>
+
+      <p>
+        இரண்டு Sets-லும் common-ஆக இல்லாத values அனைத்தையும் பெற
+        <code>symmetricDifference()</code> பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const uniqueSkills =
+    frontendTeam.symmetricDifference(backendTeam);
+
+console.log(uniqueSkills);</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>Set(4) {
+    "Angular",
+    "React",
+    "Node.js",
+    "PostgreSQL"
+}</code></pre>
+      </div>
+
+      <div class="highlight p-2 mb-2">
+        **Remember:** இந்த நான்கு Set operations-ம் புதிய Set-ஐ return
+        செய்கின்றன. Original Sets-ஐ modify செய்வதில்லை.
+      </div>
+
+      <h5>9. String.replaceAll() – Replace All Occurrences (ES2021)</h5>
+
+      <p>
+        API employee address-ஐ hyphens உடன் return செய்கிறது. எல்லா
+        hyphens-ஐயும் commas-ஆக மாற்ற வேண்டும்.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>const address = "Chennai-Tamil-Nadu-India";</code></pre>
+      </div>
+
+      **Traditional Approach – replace():**
+
+      <div class="code-block p-3">
+        <pre><code>const result = address.replace("-", ", ");
+
+console.log(result);
+
+// Chennai, Tamil-Nadu-India</code></pre>
+      </div>
+
+      <p>
+        String search value பயன்படுத்தும்போது <code>replace()</code>
+        முதல் occurrence-ஐ மட்டுமே replace செய்கிறது.
+      </p>
+
+      **Modern Approach – replaceAll():**
+
+      <div class="code-block p-3">
+        <pre><code>const result = address.replaceAll("-", ", ");
+
+console.log(result);
+
+// Chennai, Tamil, Nadu, India</code></pre>
+      </div>
+
+      <p>இப்போது எல்லா matching occurrences-ம் replace ஆகிவிட்டன!</p>
+
+      <h5>10. Practical Example – Clean Phone Number</h5>
+
+      <div class="code-block p-3">
+        <pre><code>const phone = "+91 98765 43210";
+
+const cleanedPhone = phone.replaceAll(" ", "");
+
+console.log(cleanedPhone);
+
+// +919876543210</code></pre>
+      </div>
+
+      **replace() vs replaceAll():**
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>replace()</th>
+              <th>replaceAll()</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                String search value பயன்படுத்தினால் முதல் match மட்டும் replace
+                செய்யும்.
+              </td>
+              <td>எல்லா matching occurrences-ஐயும் replace செய்யும்.</td>
+            </tr>
+            <tr>
+              <td><code>address.replace("-", ", ")</code></td>
+              <td><code>address.replaceAll("-", ", ")</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>11. Logical Assignment Operators (ES2021)</h5>
+
+      <p>
+        Logical operators மற்றும் assignment-ஐ combine செய்து shorter syntax-ல்
+        எழுத Logical Assignment Operators உதவுகின்றன.
+      </p>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>||=</strong>
+            <small class="d-block"
+              >Assign only when the existing value is falsy.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>&amp;&amp;=</strong>
+            <small class="d-block"
+              >Assign only when the existing value is truthy.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="example-box p-2 h-100">
+            <strong>??=</strong>
+            <small class="d-block"
+              >Assign only when the existing value is nullish.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <h5>12. ||= – Logical OR Assignment</h5>
+
+      <p>Traditional approach:</p>
+
+      <div class="code-block p-2">
+        <pre><code>let username = "";
+
+if (!username) {
+    username = "Guest";
+}</code></pre>
+      </div>
+
+      <p>Modern approach:</p>
+
+      <div class="code-block p-3">
+        <pre><code>let username = "";
+
+username ||= "Guest";
+
+console.log(username);
+
+// Output: Guest</code></pre>
+      </div>
+
+      <p>
+        Existing value falsy ஆக இருந்தால் மட்டும் <code>"Guest"</code> assign
+        செய்யப்படும்.
+      </p>
+
+      <h5>13. &amp;&amp;= – Logical AND Assignment</h5>
+
+      <p>Traditional approach:</p>
+
+      <div class="code-block p-2">
+        <pre><code>let isLoggedIn = true;
+
+if (isLoggedIn) {
+    isLoggedIn = "Active";
+}</code></pre>
+      </div>
+
+      <p>Modern approach:</p>
+
+      <div class="code-block p-3">
+        <pre><code>let isLoggedIn = true;
+
+isLoggedIn &amp;&amp;= "Active";
+
+console.log(isLoggedIn);
+
+// Output: Active</code></pre>
+      </div>
+
+      <p>
+        Existing value truthy ஆக இருந்தால் மட்டுமே <code>"Active"</code> assign
+        செய்யப்படும்.
+      </p>
+
+      <h5>14. Logical Assignment Operators – Comparison</h5>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Operator</th>
+              <th>Condition</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>||=</code></td>
+              <td>Current value falsy ஆக இருந்தால் assign செய்யும்.</td>
+              <td><code>username ||= "Guest"</code></td>
+            </tr>
+            <tr>
+              <td><code>&amp;&amp;=</code></td>
+              <td>Current value truthy ஆக இருந்தால் assign செய்யும்.</td>
+              <td><code>isLoggedIn &amp;&amp;= "Active"</code></td>
+            </tr>
+            <tr>
+              <td><code>??=</code></td>
+              <td>
+                Current value null அல்லது undefined ஆக இருந்தால் assign
+                செய்யும்.
+              </td>
+              <td><code>username ??= "Guest"</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important distinction:**
+
+        <code>||=</code> என்பது <code>0</code>, <code>false</code>,
+        <code>""</code> போன்ற valid falsy values-க்கும் fallback assign
+        செய்யும். அவற்றைப் preserve செய்து, null அல்லது undefined-க்கு மட்டும்
+        fallback வேண்டுமென்றால் <code>??=</code> பயன்படுத்த வேண்டும்.
+      </div>
+
+      <h5>15. Final Quick Revision</h5>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Introduced</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>replaceAll()</code></td>
+              <td>ES2021</td>
+              <td>Replace all matching string occurrences.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>||=</code>, <code>&amp;&amp;=</code>, <code>??=</code>
+              </td>
+              <td>ES2021</td>
+              <td>Logical assignment shortcuts.</td>
+            </tr>
+            <tr>
+              <td><code>Object.groupBy()</code></td>
+              <td>ES2024</td>
+              <td>Group values into an object.</td>
+            </tr>
+            <tr>
+              <td><code>Map.groupBy()</code></td>
+              <td>ES2024</td>
+              <td>Group values into a Map.</td>
+            </tr>
+            <tr>
+              <td><code>union()</code></td>
+              <td>ES2025</td>
+              <td>Combine unique values.</td>
+            </tr>
+            <tr>
+              <td><code>intersection()</code></td>
+              <td>ES2025</td>
+              <td>Find common values.</td>
+            </tr>
+            <tr>
+              <td><code>difference()</code></td>
+              <td>ES2025</td>
+              <td>Find values in the first Set only.</td>
+            </tr>
+            <tr>
+              <td><code>symmetricDifference()</code></td>
+              <td>ES2025</td>
+              <td>Find non-common values.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+
+        <ul class="mb-0">
+          <li>
+            <strong>Object.groupBy():</strong> Group employee objects by
+            department.
+          </li>
+          <li>
+            <strong>Map.groupBy():</strong> Group data and access groups using
+            <code>.get()</code>.
+          </li>
+          <li><strong>union():</strong> Combine unique Set values.</li>
+          <li><strong>intersection():</strong> Find common Set values.</li>
+          <li>
+            <strong>difference():</strong> Find values in one Set but not the
+            other.
+          </li>
+          <li>
+            <strong>symmetricDifference():</strong> Find values that are not
+            common.
+          </li>
+          <li>
+            <strong>replaceAll():</strong> Replace all matching occurrences.
+          </li>
+          <li><strong>||=:</strong> Assign when falsy.</li>
+          <li><strong>&amp;&amp;=:</strong> Assign when truthy.</li>
+          <li><strong>??=:</strong> Assign when nullish.</li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Private Class Fields (#) -->
+
+      <h3>JavaScript – Private Class Fields (#)</h3>
+
+      <h5>1. Public Property vs Private Field</h5>
+      <p>
+        Normally, class properties are public. Anyone who has access to the
+        object can read or modify those properties directly. ஆனால் சில data-வை
+        வெளியில் இருந்து நேரடியாக access அல்லது modify செய்ய அனுமதிக்கக்கூடாது.
+        இதற்குத்தான் JavaScript Private Class Fields பயன்படுகின்றன.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Public Property</th>
+              <th>Private Field</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>this.balance</code></td>
+              <td><code>this.#balance</code></td>
+            </tr>
+            <tr>
+              <td>Accessible outside the class.</td>
+              <td>Accessible only inside the declaring class.</td>
+            </tr>
+            <tr>
+              <td>Can be modified directly.</td>
+              <td>Accessed through class-controlled methods.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>2. Traditional Approach – Public Property</h5>
+      <p>
+        ஒரு Bank Account example எடுத்துக்கொள்வோம். Account balance-ஐ public
+        property-ஆக வைத்திருக்கிறோம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class BankAccount {
+    constructor(balance) {
+        this.balance = balance;
+    }
+}
+
+const account = new BankAccount(5000);
+
+console.log(account.balance);
+// 5000
+
+account.balance = 100000;
+
+console.log(account.balance);
+// 100000</code></pre>
+      </div>
+
+      <div class="error-box p-2 mb-2">
+        **Problem:** Anyone who has access to the object can directly modify the
+        balance. நம்முடைய class-ன் control இல்லாமல் balance மாற்றப்படுகிறது.
+      </div>
+
+      <h5>3. Modern Approach – Private Field (#)</h5>
+      <p>
+        Property-ன் பெயருக்கு முன்பு <code>#</code> பயன்படுத்தினால் அது Private
+        Field ஆகிறது.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>class BankAccount {
+
+    #balance;
+
+    constructor(balance) {
+        this.#balance = balance;
+    }
+
+    getBalance() {
+        return this.#balance;
+    }
+}
+
+const account = new BankAccount(5000);
+
+console.log(account.getBalance());
+
+// Output: 5000</code></pre>
+      </div>
+
+      <h5>4. Understanding #balance</h5>
+      <div class="note p-2 mb-2">
+        **What does <code>#balance</code> mean?**
+        <ul class="mb-0">
+          <li>
+            <code>#balance;</code> – Class-ல் private field declare செய்கிறது.
+          </li>
+          <li>
+            <code>this.#balance = balance;</code> – Private field-க்கு value
+            assign செய்கிறது.
+          </li>
+          <li>
+            <code>this.#balance</code> – Class-க்குள் அந்த private field-ஐ
+            access செய்கிறது.
+          </li>
+          <li>
+            <code>getBalance()</code> – Private balance value-ஐ வெளியே read
+            செய்ய அனுமதிக்கிறது.
+          </li>
+        </ul>
+      </div>
+
+      <h5>5. Can We Access a Private Field Outside the Class?</h5>
+      <div class="code-block p-3">
+        <pre><code>const account = new BankAccount(5000);
+
+console.log(account.getBalance());
+// 5000
+
+console.log(account.#balance);
+// SyntaxError – Private field cannot be
+// accessed outside the declaring class</code></pre>
+      </div>
+
+      <p>
+        <code>account.#balance</code> என்று class-க்கு வெளியே access செய்ய
+        முயற்சித்தால் JavaScript SyntaxError கொடுக்கும். Private field-ஐ
+        direct-ஆக access செய்ய முடியாது.
+      </p>
+
+      <h5>6. Quick Revision</h5>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Public Field</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>this.balance = 5000;
+
+// Outside access
+account.balance = 100000;</code></pre>
+            </div>
+            <small
+              >Object வழியாக நேரடியாக access மற்றும் modify செய்யலாம்.</small
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Private Field</strong>
+            <div class="code-block p-2 mt-1">
+              <pre><code>this.#balance = 5000;
+
+// Outside access
+account.#balance; // SyntaxError</code></pre>
+            </div>
+            <small>Declaring class-க்குள் மட்டுமே access செய்ய முடியும்.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li>
+            <strong>Public:</strong> <code>this.balance</code> – Outside the
+            class-லும் accessible.
+          </li>
+          <li>
+            <strong>Private:</strong> <code>this.#balance</code> – Declaring
+            class-க்குள் மட்டுமே accessible.
+          </li>
+          <li>
+            <strong>Declaration:</strong> <code>#balance;</code> – Private field
+            declare செய்கிறது.
+          </li>
+          <li>
+            <strong>Controlled Access:</strong> <code>getBalance()</code> போன்ற
+            methods மூலம் private data-வை read செய்யலாம்.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: JavaScript Dynamic import() -->
+
+      <h3>JavaScript – Dynamic import()</h3>
+
+      <h5>1. Understand the Problem</h5>
+      <p>
+        நாம் ஏற்கனவே மற்றொரு JavaScript file-லிருந்து functionality-ஐ import
+        செய்யக் கற்றிருக்கிறோம்.
+      </p>
+
+      <div class="code-block p-2">
+        <pre><code>import { add } from "./math.js";</code></pre>
+      </div>
+
+      <p>
+        இது <strong>Static Import</strong>. ஆனால் ஒரு பெரிய application-ல் சில
+        features அரிதாக மட்டுமே பயன்படுத்தப்படலாம். Application start ஆகும்போதே
+        எல்லா features-ஐயும் load செய்ய வேண்டுமா? அவசியமில்லை!
+      </p>
+
+      <p>
+        தேவைப்படும்போது மட்டும் ஒரு module-ஐ load செய்ய
+        <strong>Dynamic import()</strong> பயன்படுத்தலாம்.
+      </p>
+
+      <h5>2. Static import vs Dynamic import</h5>
+
+      <p>முதலில் இரண்டு files இருப்பதாக வைத்துக்கொள்வோம்.</p>
+
+      **math.js**
+      <div class="code-block p-2">
+        <pre><code>export function add(a, b) {
+    return a + b;
+}</code></pre>
+      </div>
+
+      **Static Import – app.js**
+      <div class="code-block p-3">
+        <pre><code>import { add } from "./math.js";
+
+console.log(add(10, 20));
+
+// Output: 30</code></pre>
+      </div>
+
+      <p>இங்கே module dependency முன்கூட்டியே declare செய்யப்படுகிறது.</p>
+
+      **Dynamic Import – app.js**
+      <div class="code-block p-3">
+        <pre><code>import("./math.js")
+    .then(module => {
+        console.log(module.add(10, 20));
+    });
+
+// Output: 30</code></pre>
+      </div>
+
+      <p>
+        <code>import("./math.js")</code> என்ற expression execute ஆகும்போது அந்த
+        module load செய்யப்படுகிறது.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Static import</th>
+              <th>Dynamic import()</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>import { add } from "./math.js";</code></td>
+              <td><code>import("./math.js")</code></td>
+            </tr>
+            <tr>
+              <td>Dependency முன்கூட்டியே declare செய்யப்படுகிறது.</td>
+              <td>Code execute ஆகும்போது module load செய்யப்படுகிறது.</td>
+            </tr>
+            <tr>
+              <td>Top-level import declaration.</td>
+              <td>Functions அல்லது conditions உள்ளேயும் பயன்படுத்தலாம்.</td>
+            </tr>
+            <tr>
+              <td>Returns a module binding.</td>
+              <td>Returns a Promise.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>3. Dynamic import() Returns a Promise</h5>
+      <p>
+        இதுதான் மிகவும் முக்கியமான விஷயம். Dynamic import என்பது function போலத்
+        தோன்றினாலும், உண்மையில் இது JavaScript-ன்
+        <strong>dynamic import expression</strong>.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const result = import("./math.js");
+
+console.log(result);</code></pre>
+      </div>
+
+      **Result:**
+      <div class="code-block p-2">
+        <pre><code>Promise { &lt;pending&gt; }</code></pre>
+      </div>
+
+      <p>ஏன் Promise?</p>
+      <p>
+        Module loading மற்றும் evaluation முடிவடைய நேரம் ஆகலாம். அதனால்
+        <code>import()</code> ஒரு Promise return செய்கிறது. Module load மற்றும்
+        evaluate ஆன பிறகு அந்த Promise, module namespace object-உடன் fulfill
+        ஆகும்.
+      </p>
+
+      <div class="note p-2 mb-2">
+        **Remember:** Dynamic import பயன்படுத்தும்போது
+        <code>.then()</code> அல்லது <code>async/await</code> மூலம் result-ஐப்
+        பெறலாம்.
+      </div>
+
+      <h5>4. Using async/await</h5>
+      <p>
+        <code>.then()</code> பயன்படுத்துவதற்குப் பதிலாக
+        <code>async/await</code> மூலமாகவும் எழுதலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>async function calculate() {
+
+    const module = await import("./math.js");
+
+    console.log(module.add(10, 20));
+}
+
+calculate();
+
+// Output: 30</code></pre>
+      </div>
+
+      <p>
+        இங்கே <code>await</code> module loading முடியும் வரை அந்த async
+        function-ன் execution-ஐ suspend செய்கிறது. Loading முடிந்ததும் module
+        object கிடைக்கிறது.
+      </p>
+
+      <h5>5. Real-world Example – Load a Feature Only When Required</h5>
+      <p>
+        ஒரு Employee Management Application-ல் Advanced Reporting feature
+        இருக்கிறது என்று வைத்துக்கொள்வோம். எல்லா users-க்கும் இந்த feature
+        உடனடியாகத் தேவையில்லை. User Reports button-ஐ click செய்யும்போது மட்டும்
+        module-ஐ load செய்யலாம்.
+      </p>
+
+      **reports.js**
+      <div class="code-block p-2">
+        <pre><code>export function generateReport() {
+    console.log("Generating employee report...");
+}</code></pre>
+      </div>
+
+      **app.js**
+      <div class="code-block p-3">
+        <pre><code>async function openReports() {
+
+    const reports = await import("./reports.js");
+
+    reports.generateReport();
+}</code></pre>
+      </div>
+
+      <p>Reports button click செய்யும்போது:</p>
+
+      <div class="code-block p-2">
+        <pre><code>openReports();</code></pre>
+      </div>
+
+      **Execution flow:**
+      <div class="memory-diagram p-2">
+        <div class="text-center">
+          <div class="memory-cell p-2">
+            <strong>User clicks Reports Button</strong>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>openReports()</strong>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>import("./reports.js")</strong>
+            <div>Module loading begins</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <div class="memory-cell p-2">
+            <strong>Module loaded</strong>
+            <div>generateReport() becomes accessible</div>
+          </div>
+          <div class="my-1">
+            <icon name="arrow-down" color="secondary" size="lg" />
+          </div>
+          <badge color="success">Generate Employee Report</badge>
+        </div>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Why is this useful?**
+        <ul class="mb-0">
+          <li>தேவையான நேரத்தில் மட்டும் feature module-ஐ load செய்யலாம்.</li>
+          <li>
+            Initial application loading-ல் தேவையற்ற code-ஐத் தவிர்க்க உதவும்.
+          </li>
+          <li>
+            Large applications-ல் code splitting மற்றும் lazy loading-க்கு
+            பயன்படும்.
+          </li>
+        </ul>
+      </div>
+
+      <h5>6. Can We Access Named and Default Exports?</h5>
+      <p>
+        ஆம்! Dynamic import மூலம் Named Exports மற்றும் Default Export
+        இரண்டையும் access செய்யலாம்.
+      </p>
+
+      **calculator.js**
+      <div class="code-block p-3">
+        <pre><code>export const PI = 3.14;
+
+export function add(a, b) {
+    return a + b;
+}
+
+export default function multiply(a, b) {
+    return a * b;
+}</code></pre>
+      </div>
+
+      **app.js – Dynamic Import**
+      <div class="code-block p-3">
+        <pre><code>async function loadCalculator() {
+
+    const calculator = await import("./calculator.js");
+
+    // Named exports
+    console.log(calculator.PI);
+    console.log(calculator.add(10, 20));
+
+    // Default export
+    console.log(calculator.default(10, 20));
+}
+
+loadCalculator();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>3.14
+30
+100</code></pre>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Important difference:**
+        <ul class="mb-0">
+          <li><code>calculator.PI</code> – Named export.</li>
+          <li><code>calculator.add()</code> – Named export.</li>
+          <li><code>calculator.default()</code> – Default export.</li>
+        </ul>
+        Dynamic import returns a Module Namespace Object. Default export அதன்
+        <code>default</code> property வழியாகக் கிடைக்கும்.
+      </div>
+
+      <h5>7. Dynamic Import – Error Handling</h5>
+      <p>
+        Module loading fail ஆனால் Dynamic Import Promise reject ஆகலாம். அதனால்
+        production code-ல் <code>try/catch</code> பயன்படுத்தலாம்.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>async function loadReports() {
+    try {
+        const reports = await import("./reports.js");
+
+        reports.generateReport();
+
+    } catch (error) {
+        console.log("Failed to load reports:", error);
+    }
+}
+
+loadReports();</code></pre>
+      </div>
+
+      <h5>8. Quick Revision</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Static import</td>
+              <td>Module dependency-ஐ முன்கூட்டியே declare செய்கிறது.</td>
+            </tr>
+            <tr>
+              <td>Dynamic import()</td>
+              <td>தேவைப்படும் நேரத்தில் module-ஐ load செய்கிறது.</td>
+            </tr>
+            <tr>
+              <td>Promise</td>
+              <td>Module loading result-ஐ asynchronous-ஆக வழங்குகிறது.</td>
+            </tr>
+            <tr>
+              <td>.then()</td>
+              <td>Loaded module-ஐ Promise callback மூலம் access செய்கிறது.</td>
+            </tr>
+            <tr>
+              <td>async/await</td>
+              <td>Dynamic import-ஐ எளிதாக handle செய்கிறது.</td>
+            </tr>
+            <tr>
+              <td><code>module.default</code></td>
+              <td>Default export-ஐ access செய்கிறது.</td>
+            </tr>
+            <tr>
+              <td><code>module.add</code></td>
+              <td>Named export-ஐ access செய்கிறது.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight p-2 mt-2">
+        **Final Mental Model**
+        <ul class="mb-0">
+          <li>
+            <strong>Static import:</strong> Import before application code
+            executes.
+          </li>
+          <li>
+            <strong>Dynamic import():</strong> Import when the code reaches that
+            expression.
+          </li>
+          <li>
+            <strong>Promise:</strong> Dynamic import always returns a Promise.
+          </li>
+          <li>
+            <strong>Lazy Loading:</strong> Load features only when needed.
+          </li>
+          <li>
+            <strong>Named Export:</strong> Access through
+            <code>module.exportName</code>.
+          </li>
+          <li>
+            <strong>Default Export:</strong> Access through
+            <code>module.default</code>.
+          </li>
+        </ul>
+      </div>
+      <hr />
+      <!-- Topic: Array.fromAsync() -->
+
+      <h3>JavaScript – Array.fromAsync() (ES2024)</h3>
+
+      <h5>1. What is Array.fromAsync()?</h5>
+      <p>
+        Normally, we use <code>Array.from()</code> to convert iterable or
+        array-like values into an array. But what happens when the data comes
+        from an asynchronous source?
+      </p>
+
+      <p>
+        ES2024 introduced <strong><code>Array.fromAsync()</code></strong>
+        to convert asynchronous data sources into an array.
+      </p>
+
+      <h5>2. Array.from() vs Array.fromAsync()</h5>
+
+      <div class="code-block p-3">
+        <pre><code>// Array.from()
+const numbers = Array.from("123");
+
+console.log(numbers);
+// ["1", "2", "3"]
+
+// Array.fromAsync()
+async function getNumbers() {
+    const numbers = await Array.fromAsync("123");
+
+    console.log(numbers);
+    // ["1", "2", "3"]
+}</code></pre>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Array.from()</th>
+              <th>Array.fromAsync()</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Converts synchronous iterables and array-like objects.</td>
+              <td>
+                Converts async iterables, synchronous iterables and array-like
+                objects.
+              </td>
+            </tr>
+            <tr>
+              <td>Returns an Array.</td>
+              <td>Returns a Promise containing an Array.</td>
+            </tr>
+            <tr>
+              <td>Does not await Promise values.</td>
+              <td>
+                Awaits values from synchronous iterables and array-like objects.
+              </td>
+            </tr>
+            <tr>
+              <td><code>Array.from(items)</code></td>
+              <td><code>await Array.fromAsync(items)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>3. Basic Example – Convert an Array of Promises</h5>
+      <p>
+        Imagine we have multiple asynchronous values represented by Promises. We
+        want to collect their resolved values into one array.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>const promises = [
+    Promise.resolve(10),
+    Promise.resolve(20),
+    Promise.resolve(30)
+];
+
+async function getResults() {
+
+    const results = await Array.fromAsync(promises);
+
+    console.log(results);
+}
+
+getResults();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>[10, 20, 30]</code></pre>
+      </div>
+
+      <p>
+        Here, <code>Array.fromAsync()</code> collects the Promise values, waits
+        for them to resolve and produces a normal array.
+      </p>
+
+      <h5>4. Using Array.fromAsync() with async iterables</h5>
+      <p>
+        An async iterable is an object that provides values asynchronously. For
+        example, an asynchronous generator can produce values over time.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>async function* getEmployees() {
+    yield "Raj";
+    yield "Kumar";
+    yield "John";
+}
+
+async function loadEmployees() {
+
+    const employees = await Array.fromAsync(getEmployees());
+
+    console.log(employees);
+}
+
+loadEmployees();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>["Raj", "Kumar", "John"]</code></pre>
+      </div>
+
+      <h5>5. Using a Map Function</h5>
+      <p>
+        Similar to <code>Array.from()</code>, we can provide a mapping callback
+        to transform each value while creating the array.
+        <code>Array.fromAsync()</code> also awaits asynchronous results returned
+        by the mapping callback.
+      </p>
+
+      <div class="code-block p-3">
+        <pre><code>async function getNumbers() {
+
+    const numbers = await Array.fromAsync(
+        [10, 20, 30],
+        async number => number * 2
+    );
+
+    console.log(numbers);
+}
+
+getNumbers();</code></pre>
+      </div>
+
+      **Output:**
+      <div class="code-block p-2">
+        <pre><code>[20, 40, 60]</code></pre>
+      </div>
+
+      <h5>6. Array.fromAsync() vs Promise.all()</h5>
+      <p>
+        இரண்டுமே Promise values-ஐ array-ஆகப் பெற உதவும். ஆனால் அவற்றின்
+        processing behaviour வேறுபடும்.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Array.fromAsync()</strong>
+            <ul class="mb-0">
+              <li>Iterable-ஐ lazily process செய்கிறது.</li>
+              <li>
+                ஒவ்வொரு value-ஐயும் await செய்த பிறகுதான் அடுத்த value-ஐ process
+                செய்கிறது.
+              </li>
+              <li>Async iteration-க்கு பயன்படும்.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="example-box p-2 h-100">
+            <strong>Promise.all()</strong>
+            <ul class="mb-0">
+              <li>
+                கொடுக்கப்பட்ட Promises அனைத்தையும் ஒரே நேரத்தில் await
+                செய்கிறது.
+              </li>
+              <li>அனைத்தும் fulfill ஆன பிறகு results கிடைக்கும்.</li>
+              <li>Independent async operations-க்கு பயன்படும்.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note p-2 mb-2">
+        **Practical rule:** Independent API requests-ஐ parallel-ஆக process செய்ய
+        பொதுவாக <code>Promise.all()</code> பொருத்தமானது. Async iterable-ஐ
+        sequential-ஆக consume செய்ய <code>Array.fromAsync()</code> உதவும்.
+      </div>
+
+      <h5>
+        7. Another Important Conversion – JSON.stringify() and JSON.parse()
+      </h5>
+      <p>
+        இவை <code>Array.fromAsync()</code>-க்கு சம்பந்தப்பட்ட methods அல்ல.
+        ஆனால் JavaScript data conversion-ல் மிகவும் முக்கியமானவை.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Conversion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>JSON.stringify()</code></td>
+              <td>JavaScript value → JSON string</td>
+            </tr>
+            <tr>
+              <td><code>JSON.parse()</code></td>
+              <td>JSON string → JavaScript value</td>
+            </tr>
+            <tr>
+              <td><code>Array.fromAsync()</code></td>
+              <td>Async iterable / iterable / array-like → Promise of Array</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5>8. Quick Revision</h5>
+      <div class="highlight p-2">
+        <ul class="mb-0">
+          <li>
+            <strong>Array.from():</strong> Synchronous conversion into an array.
+          </li>
+          <li>
+            <strong>Array.fromAsync():</strong> Asynchronous conversion into an
+            array.
+          </li>
+          <li>
+            <strong>Promise:</strong> Array.fromAsync() always returns a
+            Promise.
+          </li>
+          <li>
+            <strong>await:</strong> Use it to retrieve the resulting array.
+          </li>
+          <li>
+            <strong>mapFn:</strong> Transform values while creating the array.
+          </li>
+          <li>
+            <strong>Promise.all():</strong> Useful for awaiting independent
+            Promises concurrently.
           </li>
         </ul>
       </div>
